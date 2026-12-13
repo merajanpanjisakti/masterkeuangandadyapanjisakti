@@ -515,10 +515,11 @@ body:not(.bend) main.finpage .adm{display:none!important}
   <div id="lgKode">
     <div class="f"><label>Nama kepala keluarga (krama)</label><input name="kepala" list="dlNama" autocomplete="off" placeholder="Ketik lalu pilih nama"></div>
     <div class="f"><label>Kode pribadi (8 karakter)</label><input name="kode" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="contoh: K7M2X9QA"></div>
+    <p class="hint" id="lgSaved" style="display:none">Kode untuk nama ini tersimpan di HP ini dan terisi otomatis. <a href="#" id="lgForget">Hapus kode tersimpan</a></p>
     <p class="hint">Kode dibagikan pribadi oleh bendahara. Anggota keluarga memilih nama <b>kepala keluarganya</b> lalu mengisi kode miliknya sendiri.</p>
   </div>
   <div id="lgPw" style="display:none"><div class="f"><label>Password cadangan bendahara</label><input name="pw" type="password" autocomplete="current-password"></div></div>
-  <label class="hint" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" name="ingat" checked style="width:auto"> Ingat saya di HP ini</label>
+  <label class="hint" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" name="ingat" checked style="width:auto"> Ingat saya di HP ini (kode terisi otomatis)</label>
   <p class="hint" id="loginErr" style="color:var(--warn);min-height:18px"></p>
   <div class="act"><button type="button" class="b" id="lgSw">Password bendahara</button><button type="button" class="b" data-close>Batal</button><button class="b p" value="ok">Login</button></div>
 </form></dialog>
@@ -1546,6 +1547,16 @@ $('#btnLogin').onclick=()=>{
   $('#dlNama').innerHTML=S.krama.filter(k=>norm(k.status)!=='MENINGGAL DUNIA').map(k=>`<option>${esc(k.nama)}`).join('');
   $('#dLogin').showModal();
 };
+const KD='mp-kd';
+function kdMap(){try{return JSON.parse(localStorage.getItem(KD)||'{}')}catch(e){return{}}}
+function kdSave(nama,kode){try{const m=kdMap();m[norm(nama)]=kode;localStorage.setItem(KD,JSON.stringify(m))}catch(e){}}
+function kdPrefill(){
+  const f=$('#fLogin'),k=kdMap()[norm(f.kepala.value)];
+  if(k){f.kode.value=k;$('#lgSaved').style.display=''}else{if($('#lgSaved').style.display!=='none')f.kode.value='';$('#lgSaved').style.display='none'}
+}
+$('#fLogin [name=kepala]').addEventListener('input',kdPrefill);
+$('#fLogin [name=kepala]').addEventListener('change',kdPrefill);
+$('#lgForget').onclick=e=>{e.preventDefault();try{localStorage.removeItem(KD)}catch(x){}$('#fLogin').kode.value='';$('#lgSaved').style.display='none';toast('Kode tersimpan dihapus dari HP ini')};
 let lgMode='kode';
 function setLgMode(m){lgMode=m;$('#lgKode').style.display=m==='kode'?'':'none';$('#lgPw').style.display=m==='pw'?'':'none';$('#lgSw').textContent=m==='kode'?'Password bendahara':'Login dengan kode'}
 $('#lgSw').onclick=()=>{setLgMode(lgMode==='kode'?'pw':'kode');$('#loginErr').textContent=''};
@@ -1568,7 +1579,7 @@ $('#fLogin').onsubmit=async ev=>{
     const j=await r.json();
     if(!j.ok){$('#loginErr').textContent=j.error||(lgMode==='pw'?'Password salah':'Nama atau kode salah');return}
     pw=np;kp=nk;kc=nc;role=j.role;myName=j.nama;admin=isOps(role);
-    try{if(np)sessionStorage.setItem('mp-pw',np);else if(f.ingat.checked)localStorage.setItem('mp-kk',JSON.stringify({kepala:nk,kode:nc}));else sessionStorage.setItem('mp-kk',JSON.stringify({kepala:nk,kode:nc}))}catch(e){}
+    try{if(np)sessionStorage.setItem('mp-pw',np);else if(f.ingat.checked){localStorage.setItem('mp-kk',JSON.stringify({kepala:nk,kode:nc}));kdSave(nk,nc)}else sessionStorage.setItem('mp-kk',JSON.stringify({kepala:nk,kode:nc}))}catch(e){}
     $('#dLogin').close();toast('Selamat datang, '+(j.nama||'Bendahara'));
     afterLogin();
   }catch(e){$('#loginErr').textContent='Gagal terhubung: '+e.message}
