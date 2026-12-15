@@ -759,23 +759,24 @@ async function push(){
     const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({action:'sync',...credObj(),hpLoaded:isBend()&&hpLoaded,pullT:pullT,base:base,data:data})});
     const j=await r.json();
-    if(j.conflict){pushing=false;setSync('err','Bentrok dengan pengurus lain');toast(j.error);await pull(true);return}
+    if(j.conflict){pushing=false;setSync('err','Bentrok dengan pengurus lain');toast(j.error);await pull(true,true);return}
     if(!j.ok)throw new Error(j.error||'Gagal');
     vers=j.vers||vers;Object.assign(snap,sent);
     setSync('ok','Tersimpan '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}));
   }catch(e){setSync('err','Gagal sinkron: '+e.message)}
   finally{pushing=false;if(again){again=false;push()}}
 }
-async function pull(silent){
+let lastPull=0;
+async function pull(silent,fresh){
   if(!cfg.url){toast('Isi URL Apps Script di Pengaturan dulu');return}
   if(admin&&(pushing||pending)){if(!silent)toast('Menunggu penyimpanan selesai…');return}
   setSync('busy','Memuat…');
   try{
-    const r=await fetch(cfg.url+'?'+credQ());
+    const r=await fetch(cfg.url+'?'+credQ()+(fresh?'&fresh=1':'')+'&_='+Date.now(),{cache:'no-store'});
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||'Gagal');
-    if(logged()){if(!j.role){clearAuth();refreshSyncLabel();toast('Sesi berakhir, silakan masuk lagi')}else{role=j.role;admin=isOps(role)}}
-    vers=j.vers||{};pullT=j.t||0;hpOpen=j.hpOpen!==false;
+    if(logged()){if(!j.role){clearAuth();refreshSyncLabel();toast('Sesi berakhir, silakan masuk lagi')}else{role=j.role;myName=j.nama||myName;admin=isOps(role)}}
+    lastPull=Date.now();vers=j.vers||{};pullT=j.t||0;hpOpen=j.hpOpen!==false;
     if(j.data&&j.data.krama&&j.data.krama.length){
       ['krama','bayar','punia','ledger',...COLLS].forEach(k=>(j.data[k]||[]).forEach(x=>x.id=uid()));
       awigSeeded=false;S=normalize(j.data);hpLoaded=isBend();takeSnap();if(awigSeeded)snap.awig='';reconcile();if(admin)saveLocal();
@@ -863,11 +864,16 @@ function render(){
   m.querySelectorAll('.ring').forEach(r=>r.style.setProperty('--pp',r.style.getPropertyValue('--p')));
   m.querySelectorAll('.bar2').forEach((b,i)=>b.style.setProperty('--i',i));
 }
-window.go=t=>{
+window.go=(t,noRefresh)=>{
   if(t!==tab||(history.state&&history.state.ov)){const st={tab:t};
     if(history.state&&history.state.ov)history.replaceState(st,'');else history.pushState(st,'')}
   tab=t;animate=true;render();closeSide(true);
-  if(admin&&cfg.url&&t==='paruman'&&!document.querySelector('dialog[open]'))pull(true);window.scrollTo({top:0,behavior:REDUCED?'auto':'smooth'})};
+  if(admin&&cfg.url&&t==='paruman'&&!document.querySelector('dialog[open]'))pull(true);
+  if(cfg.url){
+    const again=()=>{if(tab===t&&!document.querySelector('dialog[open]')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()};
+    if(admin&&(t==='keluarga'||t==='survei')&&FAMALL)loadFam().then(again);
+    if(ME&&t==='saya'&&!noRefresh)loadMe().then(()=>{refreshSyncLabel();again()});
+  }window.scrollTo({top:0,behavior:REDUCED?'auto':'smooth'})};
 
 /* ================= HALAMAN: DASHBOARD ================= */
 const PAL=['#8c2f1b','#c8872a','#3f6b4f','#7a4e8c','#2f6f8c','#a8661f'];
@@ -1501,7 +1507,9 @@ $('#btnSet').onclick=()=>openForm($('#dSet'),$('#fSet'),cfg,v=>{
   cfg={url:APP_URL||v.url};saveCfg();refreshSyncLabel();render();
   if(cfg.url)pull(true);
 });
-$('#btnPull').onclick=()=>{closeSide();pull(false)};
+$('#btnPull').onclick=()=>{closeSide();pull(false,true);
+  if(admin)loadFam().then(()=>{if(tab==='keluarga'||tab==='survei')render()});
+  if(ME)loadMe().then(()=>{refreshSyncLabel();if(tab==='saya')render()})};
 $('#btnExport').onclick=downloadBackup;
 $('#btnImport').onclick=()=>$('#fileImp').click();
 $('#fileImp').onchange=async e=>{
@@ -1536,7 +1544,7 @@ window.addEventListener('resize',placeNav);
 
 function clearAuth(){
   admin=false;pw='';kp='';kc='';role='';myName='';hpLoaded=false;ME=null;FAMS=null;FAMALL=null;
-  try{sessionStorage.removeItem('mp-pw');localStorage.removeItem('mp-kk')}catch(e){}
+  try{sessionStorage.removeItem('mp-pw');sessionStorage.removeItem('mp-kk');localStorage.removeItem('mp-kk');localStorage.removeItem('mp-me')}catch(e){}
   if(tab==='saya'||tab==='keluarga'||tab==='survei')tab='ringkas';
 }
 $('#btnLogin').onclick=()=>{
@@ -1562,28 +1570,39 @@ function setLgMode(m){lgMode=m;$('#lgKode').style.display=m==='kode'?'':'none';$
 $('#lgSw').onclick=()=>{setLgMode(lgMode==='kode'?'pw':'kode');$('#loginErr').textContent=''};
 async function afterLogin(){
   refreshSyncLabel();render();
-  await pull(true);
-  if(cfg.url){await loadMe();if(admin)await loadFam()}
+  if(ME)go('saya',true);
+  if(admin)await Promise.all([pull(true),loadFam()]);   // krama biasa tidak perlu memuat ulang data umum
   refreshSyncLabel();render();
 }
 $('#fLogin').onsubmit=async ev=>{
   if(ev.submitter?.value!=='ok')return;
   ev.preventDefault();const f=ev.target;
-  let q,np='',nk='',nc='';
-  if(lgMode==='pw'){np=f.pw.value;if(!np){$('#loginErr').textContent='Isi password';return}q='pw='+encodeURIComponent(np)}
-  else{nk=f.kepala.value.trim();nc=f.kode.value.trim().toUpperCase();if(!nk||!nc){$('#loginErr').textContent='Isi nama kepala keluarga dan kode';return}
-    q='kepala='+encodeURIComponent(nk)+'&kode='+encodeURIComponent(nc)}
+  let np='',nk='',nc='';
+  if(lgMode==='pw'){np=f.pw.value;if(!np){$('#loginErr').textContent='Isi password';return}}
+  else{nk=f.kepala.value.trim();nc=f.kode.value.trim().toUpperCase();if(!nk||!nc){$('#loginErr').textContent='Isi nama kepala keluarga dan kode';return}}
   $('#loginErr').textContent='Memeriksa…';
   try{
-    const r=await fetch(cfg.url+'?action=auth&'+q);
-    const j=await r.json();
-    if(!j.ok){$('#loginErr').textContent=j.error||(lgMode==='pw'?'Password salah':'Nama atau kode salah');return}
-    pw=np;kp=nk;kc=nc;role=j.role;myName=j.nama;admin=isOps(role);
+    let j;
+    if(np){const r=await fetch(cfg.url+'?action=auth&pw='+encodeURIComponent(np)+'&_='+Date.now(),{cache:'no-store'});j=await r.json();
+      if(!j.ok){$('#loginErr').textContent=j.error||'Password salah';return}
+      pw=np;kp='';kc='';ME=null;FAMS=null;role=j.role;myName=j.nama;admin=isOps(role);
+    }else{ // satu panggilan: memeriksa kode sekaligus memuat data keluarga
+      const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'me',kepala:nk,kode:nc})});j=await r.json();
+      if(!j.ok){$('#loginErr').textContent=j.error||'Nama atau kode salah';return}
+      pw='';kp=nk;kc=nc;ME=j.me;FAMS=j.keluarga;role=j.me.role;myName=j.me.nama;admin=isOps(role);
+    }
     try{if(np)sessionStorage.setItem('mp-pw',np);else if(f.ingat.checked){localStorage.setItem('mp-kk',JSON.stringify({kepala:nk,kode:nc}));kdSave(nk,nc)}else sessionStorage.setItem('mp-kk',JSON.stringify({kepala:nk,kode:nc}))}catch(e){}
-    $('#dLogin').close();toast('Selamat datang, '+(j.nama||'Bendahara'));
+    saveMeCache();
+    $('#dLogin').close();toast('Selamat datang, '+(myName||'Bendahara'));
     afterLogin();
   }catch(e){$('#loginErr').textContent='Gagal terhubung: '+e.message}
 };
+function saveMeCache(){try{if(ME&&localStorage.getItem('mp-kk'))localStorage.setItem('mp-me',JSON.stringify({kp,ME,FAMS}))}catch(e){}}
+function hydrate(){ // tampilkan data tersimpan lebih dulu, lalu perbarui di belakang layar
+  try{const cc=JSON.parse(localStorage.getItem('mp-cache')||'null');
+    if(cc&&cc.krama&&cc.krama.length){['krama','bayar','punia','ledger',...COLLS].forEach(k=>(cc[k]||[]).forEach(x=>x.id=uid()));S=normalize(cc);reconcile();loading=false}}catch(e){}
+  if(kc){try{const m=JSON.parse(localStorage.getItem('mp-me')||'null');if(m&&m.ME&&m.kp===kp){ME=m.ME;FAMS=m.FAMS;role=ME.role;myName=ME.nama}}catch(e){}}
+}
 async function boot(){
   document.querySelectorAll('img[data-logo]').forEach(i=>i.src=LOGO);
   document.querySelectorAll('[data-ic]').forEach(el=>{
@@ -1593,12 +1612,22 @@ async function boot(){
   if(!cfg.url){admin=true;role='bendahara';myName='Bendahara';refreshSyncLabel();render();return}
   let sp='',kk=null;
   try{sp=sessionStorage.getItem('mp-pw')||'';kk=JSON.parse(localStorage.getItem('mp-kk')||sessionStorage.getItem('mp-kk')||'null')}catch(e){}
-  const q=sp?'pw='+encodeURIComponent(sp):kk?'kepala='+encodeURIComponent(kk.kepala)+'&kode='+encodeURIComponent(kk.kode):'';
-  if(q){try{const r=await fetch(cfg.url+'?action=auth&'+q);const aj=await r.json();
-    if(aj.ok){if(sp)pw=sp;else{kp=kk.kepala;kc=kk.kode}role=aj.role;myName=aj.nama;admin=isOps(role)}}catch(e){}}
-  refreshSyncLabel();render();await pull(true);
-  if(logged()&&cfg.url){await loadMe();if(admin)await loadFam();refreshSyncLabel();render()}
+  if(sp)pw=sp;else if(kk){kp=kk.kepala;kc=kk.kode}
+  hydrate();
+  const opsGuess=!!sp||(ME&&isOps(ME.role));
+  refreshSyncLabel();render();
+  // semua permintaan dijalankan bersamaan, bukan satu per satu
+  await Promise.all([pull(true),kc?loadMe():null,opsGuess?loadFam():null]);
+  if(!logged())ME=null;
+  if(admin&&!FAMALL)await loadFam();
+  refreshSyncLabel();render();
   setInterval(()=>{if(!admin)pull(true)},90000);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState!=='visible'||!cfg.url||document.querySelector('dialog[open]'))return;
+    if(Date.now()-lastPull>120000){pull(true);
+      if(admin&&FAMALL)loadFam().then(()=>{if(tab==='keluarga'||tab==='survei')render()});
+      if(ME)loadMe().then(()=>{refreshSyncLabel();if(tab==='saya')render()})}
+  });
 }
 
 /* ================= AKUN KELUARGA ================= */
@@ -1608,7 +1637,7 @@ async function post(o){
 }
 async function loadMe(){
   if(!kc){ME=null;FAMS=null;return}
-  try{const j=await post({action:'me'});if(j.ok){ME=j.me;FAMS=j.keluarga}else ME=null}catch(e){}
+  try{const j=await post({action:'me'});if(j.ok){ME=j.me;FAMS=j.keluarga;saveMeCache()}else if(j.error&&/salah|banyak/i.test(j.error))ME=null}catch(e){}
 }
 async function loadFam(){
   try{const j=await post({action:'keluarga'});if(j.ok)FAMALL=j.daftar}catch(e){}
@@ -1702,8 +1731,8 @@ function rKeluarga(){
   $('#main').innerHTML=hero(isBend()?`<button class="pill p" onclick="kodeSemua()">Buat kode untuk yang belum punya</button>`:'')+`
   <div class="chips"><span>Keluarga <b>${FAMALL.length}</b></span><span>Anggota tercatat <b>${FAMALL.reduce((n,f)=>n+f.anggota.length,0)}</b></span><span>Akun aktif <b>${sdh}</b> dari ${tot}</span></div>
   <div class="tools"><input id="fq" placeholder="Cari kepala keluarga atau anggota…" value="${esc(famQ)}"></div>
-  <div class="tw"><table><thead><tr><th>Kepala keluarga</th><th>Peran</th><th>Anggota</th><th>Akun aktif</th><th></th></tr></thead><tbody>${
-  l.map(f=>`<tr><td>${esc(f.kepala)}</td><td>${esc(f.peran||'')}</td><td>${f.anggota.length}</td><td>${f.anggota.filter(a=>a.bisaAkun&&a.punyaKode).length}/${f.anggota.filter(a=>a.bisaAkun).length}</td><td><button class="pill sm" onclick="famOpen('${esc(f.kepala)}')">Lihat</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="pn glass" style="margin-top:14px;padding:6px 18px">${
+  l.map(f=>{const n=f.anggota.filter(a=>a.bisaAkun);return `<div class="li" style="flex-wrap:wrap"><div class="tx" style="flex:1;min-width:170px"><b>${esc(f.kepala)}</b><small>${esc(f.peran||'')}${f.peran?' · ':''}${f.anggota.length} anggota · akun aktif ${n.filter(a=>a.punyaKode).length}/${n.length}</small></div><button class="pill sm" onclick="famOpen('${esc(f.kepala)}')">Lihat</button></div>`}).join('')||'<div class="empty">Tidak ada data</div>'}</div>
   <p class="hint">Pengurus hanya dapat melihat. Nomor HP dan pembuatan kode hanya untuk bendahara.</p>`;
   $('#fq').oninput=e=>{famQ=e.target.value;const p=e.target.selectionStart;rKeluarga();const i=$('#fq');i.focus();i.setSelectionRange(p,p)};
 }
@@ -1741,7 +1770,7 @@ window.svExport=()=>{
 function waLink(h,msg){const n=String(h||'').replace(/\D/g,'').replace(/^0/,'62');return n?`https://wa.me/${n}?text=${encodeURIComponent(msg)}`:''}
 function kodeMsg(r){return `Om Swastyastu ${r.nama},\nini kode pribadi Anda untuk aplikasi Dadya Panji Sakti: ${r.kode}\nBuka ${location.origin+location.pathname}, tekan Login, pilih nama kepala keluarga (${r.kepala}) lalu isi kode ini. Mohon dirahasiakan.\nSuksma.`}
 function kodeShow(list){
-  $('#kdBody').innerHTML=`<div class="tw"><table><thead><tr><th>Nama</th><th>Keluarga</th><th>Kode</th><th></th></tr></thead><tbody>${list.map(r=>{const w=waLink(r.hp,kodeMsg(r));return `<tr><td>${esc(r.nama)}</td><td>${esc(r.kepala)}</td><td class="kd">${esc(r.kode)}</td><td>${w?`<a class="pill sm" target="_blank" rel="noopener" href="${w}">WhatsApp</a>`:'<span class="hint">HP kosong</span>'}</td></tr>`}).join('')}</tbody></table></div>`;
+  $('#kdBody').innerHTML=list.map(r=>{const w=waLink(r.hp,kodeMsg(r));return `<div class="li" style="flex-wrap:wrap;gap:10px"><div class="tx" style="flex:1;min-width:150px"><b>${esc(r.nama)}</b><small>Keluarga ${esc(r.kepala)}</small></div><div class="kd">${esc(r.kode)}</div>${w?`<a class="pill sm" target="_blank" rel="noopener" href="${w}">WhatsApp</a>`:'<span class="hint">HP kosong</span>'}</div>`}).join('');
   $('#kdCopy').onclick=()=>{const t=list.map(r=>r.nama+' ('+r.kepala+'): '+r.kode).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Disalin')).catch(()=>prompt('Salin:',t))};
   if(!$('#dKode').open)$('#dKode').showModal();
 }
