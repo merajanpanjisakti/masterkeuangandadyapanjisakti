@@ -347,6 +347,16 @@ body:not(.bend) main.finpage .adm{display:none!important}
 .cin button svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cin button:disabled{opacity:.5;cursor:default}
 @media (max-width:560px){.chatfab{right:14px;bottom:14px;width:58px;height:58px}.chatbox{right:10px;bottom:84px;height:calc(100vh - 110px)}.chatfab .tip{display:none}}
+.kalbar{display:flex;align-items:center;gap:8px;margin:6px 0 12px}.kalbar h3{flex:1;margin:0;text-align:center}
+.kgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.kh{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}.kh.sun{color:#b3261e}
+.kc{position:relative;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:var(--plate);min-height:64px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font:inherit;color:var(--ink)}
+.kc.off{border:0;background:none;cursor:default}.kc b{font-size:15px}.kc small{font-size:9.5px;color:var(--muted);line-height:1.1;text-align:center}
+.kc.sun b{color:#b3261e}.kc.td{outline:2px solid var(--brand2)}.kc.big{background:rgba(200,135,42,.2)}.kc.sel{background:var(--brand);color:#fff}.kc.sel b,.kc.sel small{color:#fff}
+.mk{display:flex;gap:3px;font-size:11px;align-items:center;min-height:12px}i.kk,i.rd,i.ag{display:inline-block;width:7px;height:7px;border-radius:50%}i.kk{background:#6b3fa0}i.rd{background:#c8872a}i.ag{background:#2e7d4f}i.inl{margin:0 3px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.kw div{flex:1 1 80px;background:rgba(0,0,0,.05);border-radius:10px;padding:6px 10px}.kw small{display:block;font-size:11px;color:var(--muted)}.ktag{font-weight:650;color:var(--brand)}
+.dwr{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid rgba(0,0,0,.08)}.dwr small{display:block;color:var(--muted)}.chips2{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:480px){.kc{min-height:54px}.kc small{font-size:8px}.kc b{font-size:14px}}
+th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--brand)}th.srt-a::after{content:' ▲';font-size:9px}th.srt-d::after{content:' ▼';font-size:9px}
 @media (prefers-reduced-motion:reduce){.chatfab::after{animation:none}.cm{animation:none}.typing i{animation:none}}
 
 /* ===== Paruman Online ===== */
@@ -401,6 +411,7 @@ body:not(.bend) main.finpage .adm{display:none!important}
     <button class="ni" data-t="kedukaan" data-ic="flame">Kedukaan</button>
     <button class="ni" data-t="laporan" data-ic="file">Laporan Keuangan</button>
     <div class="cap">LAINNYA</div>
+    <button class="ni" data-t="kalender" data-ic="calendar">Kalender Bali</button>
     <button class="ni" data-t="agenda" data-ic="calendar">Agenda Kegiatan</button>
     <button class="ni" data-t="paruman" data-ic="video">Paruman Online</button>
     <button class="ni" data-t="aset" data-ic="box">Aset &amp; Inventaris</button>
@@ -433,7 +444,7 @@ body:not(.bend) main.finpage .adm{display:none!important}
     </div>
   </div>
   <main id="main"></main>
-  <footer><b>DADYA PANJI SAKTI · DESA BUNGKULAN</b><span>© 2026 Developed by. Ngurah Jabler</span></footer>
+  <footer><b>DADYA PANJI SAKTI · DESA BUNGKULAN</b><span>© 2026 Developed by. Jabler Group Management</span></footer>
 </div>
 </div>
 
@@ -800,6 +811,7 @@ const HEAD={
   survei:['Survei Usia','Sebaran usia krama dan anggota keluarga (hanya pengurus)'],
   saya:['Data Saya','Data diri dan keluarga Anda'],
   keluarga:['Data Keluarga','Data keluarga seluruh krama (hanya pengurus)'],
+  kalender:['Kalender Bali','Wewaran, hari raya, Purnama/Tilem, dan hari baik (dewasa)'],
   ringkas:['Dashboard','Ringkasan keuangan Dadya Panji Sakti dalam satu tempat'],
   krama:['Data Krama','Status dan peran krama di Dadya'],
   peturunan:['Peturunan','Peturunan dan iuran duka krama wajib'],
@@ -849,7 +861,7 @@ function render(){
   const m=$('#main');
   if(loading){m.innerHTML='<div class="empty">Memuat data dari spreadsheet…</div>';return}
   m.classList.toggle('finpage',FIN_TABS.includes(tab));
-  ({survei:rSurvei,saya:rSaya,keluarga:rKeluarga,ringkas:rRingkas,krama:rKrama,peturunan:rPeturunan,tunggakan:rTunggakan,punia:rPunia,kedukaan:rKedukaan,paruman:rParuman,laporan:rLaporan,agenda:rAgenda,aset:rAset,katalog:rKatalog,awig:rAwig,arsip:rArsip,galeri:rGaleri})[tab]();
+  ({kalender:rKalender,survei:rSurvei,saya:rSaya,keluarga:rKeluarga,ringkas:rRingkas,krama:rKrama,peturunan:rPeturunan,tunggakan:rTunggakan,punia:rPunia,kedukaan:rKedukaan,paruman:rParuman,laporan:rLaporan,agenda:rAgenda,aset:rAset,katalog:rKatalog,awig:rAwig,arsip:rArsip,galeri:rGaleri})[tab]();
   updateChrome();
   m.classList.toggle('noanim',!anim);m.classList.remove('pg');
   if(anim){
@@ -939,6 +951,7 @@ function rRingkas(){
     <div class="pn"><div class="pnh"><h3>Belum Lunas</h3><button class="mini" onclick="fs='BL';go('peturunan')">Lihat semua</button></div>
       <div class="scroll">${bl.length?bl.slice(0,12).map(b=>`<div class="li ${admin?'click':''}" ${admin?`onclick="editBayar('${b.id}')"`:''}><div class="ic" style="background:${colr(b.nama)}">${inis(b.nama)}</div><div class="tx"><b>${esc(b.nama)}</b><small>Kurang ${rp(TG()-total(b))}</small></div></div>`).join(''):'<div class="empty">Tidak ada</div>'}</div></div>
   </div>
+  ${kalWidget()}
   <div class="row3">
     <div class="pn"><div class="pnh"><div><h3>Transaksi Terakhir</h3><div class="sub">Dari Laporan Keuangan</div></div><button class="mini" onclick="go('laporan')">Lihat semua</button></div>
       ${rows.slice(-5).reverse().map(r=>`<div class="li"><div class="ic" style="background:${num(r.kredit)?'#b3541e':'#2e7d4f'}">${num(r.kredit)?'−':'+'}</div><div class="tx"><b>${esc(r.uraian)}</b><small>${fmtD(r.tanggal)} · ${esc(r.bidang)}</small></div><div class="am ${num(r.kredit)?'out':'in'}">${num(r.kredit)?'− '+rp(r.kredit):'+ '+rp(r.debet)}</div></div>`).join('')}</div>
@@ -982,13 +995,13 @@ function rPeturunan(){
   const list=S.bayar.filter(b=>(!q||norm(b.nama).includes(norm(q)))&&(!fs||(fs==='L')===lunas(b)));
   const T=['peturunan','duka'].map(k=>list.reduce((a,b)=>a+num(b[k]),0));
   const tw=S.bayar.filter(b=>!isWajib(b)).length;
-  $('#main').innerHTML=hero()+`
+  $('#main').innerHTML=hero(`<button class="pill adm bo" onclick="kwAllDlg()">${svg('file')} Kwitansi Semua yang Sudah Bayar</button>`)+`
   <div class="tools">
     <input id="q" placeholder="Cari nama…" value="${esc(q)}">
     <select id="fs"><option value="">Semua status</option><option value="L" ${fs==='L'?'selected':''}>Lunas</option><option value="BL" ${fs==='BL'?'selected':''}>Belum Lunas</option></select>
   </div>
   <div class="tw"><table><thead><tr><th>No</th><th>Nama</th><th class="n">Peturunan</th><th class="n">Iuran Duka</th><th>Status</th><th>Tgl Bayar</th><th class="n">Total</th><th>Cara</th><th class="adm"></th></tr></thead><tbody>${
-  list.map(b=>`<tr><td>${S.bayar.indexOf(b)+1}</td><td>${esc(b.nama)}${isWajib(b)?'':' <span class="tag G" title="Tidak lagi wajib, tetapi sudah ada pembayaran">tidak wajib</span>'}</td><td class="n">${rp(b.peturunan)}</td><td class="n">${rp(b.duka)}</td><td><span class="tag ${lunas(b)?'L':'BL'}">${stLabel(b)}</span></td><td>${fmtD(b.tanggal)}</td><td class="n">${rp(total(b))}</td><td>${esc(b.cara)}</td><td class="adm"><button class="b s" onclick="editBayar('${b.id}')">Input / Ubah</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">Tidak ada data</td></tr>'}</tbody>
+  list.map(b=>`<tr><td>${S.bayar.indexOf(b)+1}</td><td>${esc(b.nama)}${isWajib(b)?'':' <span class="tag G" title="Tidak lagi wajib, tetapi sudah ada pembayaran">tidak wajib</span>'}</td><td class="n">${rp(b.peturunan)}</td><td class="n">${rp(b.duka)}</td><td><span class="tag ${lunas(b)?'L':'BL'}">${stLabel(b)}</span></td><td>${fmtD(b.tanggal)}</td><td class="n">${rp(total(b))}</td><td>${esc(b.cara)}</td><td class="adm"><button class="b s" onclick="editBayar('${b.id}')">Input / Ubah</button>${num(b.peturunan)+num(b.duka)>0?` <button class="b s bo" onclick="kwitansiDlg('bayar','${b.id}')">Kwitansi</button>`:''}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Tidak ada data</td></tr>'}</tbody>
   <tfoot><tr><td colspan="2">Jumlah</td><td class="n">${rp(T[0])}</td><td class="n">${rp(T[1])}</td><td></td><td></td><td class="n">${rp(T[0]+T[1])}</td><td colspan="2"></td></tr></tfoot></table></div>
   <p class="hint">Daftar ini otomatis berisi krama wajib peturunan dari tab Data Krama.${tw?` ${tw} nama berlabel “tidak wajib” tetap tampil karena sudah ada pembayaran.`:''}</p>`;
   $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;rPeturunan();const i=$('#q');i.focus();i.setSelectionRange(p,p)};
@@ -1002,15 +1015,319 @@ function rPunia(){
   $('#main').innerHTML=hero(`<button class="pill p adm" onclick="editPunia()">${svg('plus')} Catat Dana Punia</button>`)+`
   <div class="tools"><select id="pp">${pers.map(x=>`<option value="${esc(x)}" ${x===cur?'selected':''}>${esc(x)}${x===S.periode.label?' (berjalan)':''}</option>`).join('')}</select></div>
   <div class="tw"><table><thead><tr><th>No</th><th>Tanggal</th><th>Nama</th><th class="n">Uang</th><th>Barang</th><th>Keterangan</th><th class="adm"></th></tr></thead><tbody>${
-  list.map((p,i)=>`<tr><td>${i+1}</td><td>${fmtD(p.tanggal)}</td><td>${esc(p.nama)}</td><td class="n">${rp(p.uang)}</td><td class="w">${esc(p.barang)}</td><td class="w">${esc(p.ket)}</td><td class="adm"><button class="b s" onclick="editPunia('${p.id}')">Ubah</button> <button class="b s" onclick="delPunia('${p.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Belum ada catatan pada periode ini</td></tr>'}</tbody>
+  list.map((p,i)=>`<tr><td>${i+1}</td><td>${fmtD(p.tanggal)}</td><td>${esc(p.nama)}</td><td class="n">${rp(p.uang)}</td><td class="w">${esc(p.barang)}</td><td class="w">${esc(p.ket)}</td><td class="adm">${num(p.uang)>0?`<button class="b s bo" onclick="kwitansiDlg('punia','${p.id}')">Kwitansi</button> `:''}<button class="b s" onclick="editPunia('${p.id}')">Ubah</button> <button class="b s" onclick="delPunia('${p.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Belum ada catatan pada periode ini</td></tr>'}</tbody>
   <tfoot><tr><td colspan="3">Jumlah uang</td><td class="n">${rp(tu)}</td><td colspan="3"></td></tr></tfoot></table></div>
   <p class="hint">Jumlah uang periode berjalan otomatis masuk ke baris “DANA PUNIA” pada Laporan Keuangan.</p>`;
   $('#pp').onchange=e=>{pp=e.target.value;rPunia()};
 }
+/* ================= URUTKAN TABEL (ketuk judul kolom) ================= */
+const SORTS={};
+const BLN3={jan:0,feb:1,mar:2,apr:3,mei:4,jun:5,jul:6,agu:7,sep:8,okt:9,nov:10,des:11};
+function sortVal(t){
+  t=String(t).replace(/\s+/g,' ').trim();
+  if(!t||/^[–—-]$/.test(t))return null;
+  let m=/^Rp\s*(-?[\d.]+)$/.exec(t);if(m)return+m[1].replace(/\./g,'');
+  if(/^-?[\d.]+$/.test(t)&&!/^\d{1,2}\.\d{1,2}$/.test(t))return+t.replace(/\./g,'');
+  m=/^(\d{1,2}) ([A-Za-z]{3})[a-z]*\.? (\d{4})$/.exec(t);if(m&&BLN3[m[2].toLowerCase()]!=null)return Date.UTC(+m[3],BLN3[m[2].toLowerCase()],+m[1]);
+  m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t);if(m)return Date.UTC(+m[1],+m[2]-1,+m[3]);
+  m=/^(-?\d+)(?: (?:th|tahun|orang|krama))?$/.exec(t);if(m)return+m[1];
+  return t.toLowerCase();
+}
+function applySort(tb,st){
+  const body=tb.tBodies[0];if(!body)return;
+  const rows=[...body.rows].filter(r=>r.cells.length>1&&!r.querySelector('td.empty'));
+  if(rows.length<2)return;
+  const idx=st.col,dir=st.dir==='asc'?1:-1;
+  rows.map((r,i)=>({r,i,v:sortVal(r.cells[idx]?r.cells[idx].textContent:'')})).sort((a,b)=>{
+    if(a.v===null&&b.v===null)return a.i-b.i;if(a.v===null)return 1;if(b.v===null)return-1;
+    const x=typeof a.v==='number'&&typeof b.v==='number'?a.v-b.v:String(a.v).localeCompare(String(b.v),'id',{numeric:true});
+    return x?x*dir:a.i-b.i}).forEach(o=>body.appendChild(o.r));
+}
+function paintSort(){
+  document.querySelectorAll('#main .tw table').forEach((tb,ti)=>{
+    const st=SORTS[tab+':'+ti],ths=tb.tHead?[...tb.tHead.rows[tb.tHead.rows.length-1].cells]:[];
+    ths.forEach((th,ci)=>{
+      const lab=th.textContent.trim();th.classList.remove('srt','srt-a','srt-d');th.removeAttribute('aria-sort');
+      if(!lab||/^no\.?$/i.test(lab))return;
+      th.classList.add('srt');th.tabIndex=0;th.setAttribute('role','button');
+      if(st&&st.col===ci){th.classList.add(st.dir==='asc'?'srt-a':'srt-d');th.setAttribute('aria-sort',st.dir==='asc'?'ascending':'descending')}
+    });
+    if(st)applySort(tb,st);
+  });
+}
+function toggleSort(th){
+  const tb=th.closest('table'),ti=[...document.querySelectorAll('#main .tw table')].indexOf(tb);if(ti<0)return;
+  const ci=th.cellIndex,k=tab+':'+ti,st=SORTS[k];
+  if(st&&st.col===ci){if(st.dir==='asc')st.dir='desc';else delete SORTS[k]}else SORTS[k]={col:ci,dir:'asc'};
+  if(!SORTS[k]){const q=tb.tBodies[0];[...q.rows].sort((a,b)=>(+a.dataset.o||0)-(+b.dataset.o||0)).forEach(r=>q.appendChild(r))}
+  paintSort();
+}
+document.addEventListener('click',e=>{const th=e.target.closest&&e.target.closest('#main .tw thead th');if(th&&th.classList.contains('srt'))toggleSort(th)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#main .tw thead th.srt')){e.preventDefault();toggleSort(e.target)}});
+new MutationObserver(()=>{
+  document.querySelectorAll('#main .tw tbody').forEach(b=>[...b.rows].forEach((r,i)=>{if(r.dataset.o==null)r.dataset.o=i}));
+  paintSort();
+}).observe($('#main'),{childList:true});
+
+/* ================= KALENDER BALI (dihitung di perangkat; tanpa server) =================
+   Pawukon 210 hari berpatokan Galungan = Buda Kliwon Dungulan, 19 Nov 2025.
+   Purnama/Tilem = perkiraan astronomis pukul 12.00 WITA; Nyepi dari tabel. Hari baik = panduan umum. */
+const WUKU=['Sinta','Landep','Ukir','Kulantir','Tolu','Gumbreg','Wariga','Warigadean','Julungwangi','Sungsang','Dungulan','Kuningan','Langkir','Medangsia','Pujut','Pahang','Krulut','Merakih','Tambir','Medangkungan','Matal','Uye','Menail','Prangbakat','Bala','Ugu','Wayang','Kulawu','Dukut','Watugunung'];
+const SAPTA=['Redite','Soma','Anggara','Buda','Wrespati','Sukra','Saniscara'],HARI_ID=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],PANCA=['Umanis','Paing','Pon','Wage','Kliwon'],TRI=['Pasah','Beteng','Kajeng'];
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const NYEPI={'2025-03-29':1,'2026-03-19':1,'2027-03-09':1};
+const KEP_DEWASA=[['wiwaha','Pawiwahan (pernikahan)'],['dewa','Dewa Yadnya / Odalan'],['pitra','Pitra Yadnya (ngaben, ngroras)'],['manusa','Manusa Yadnya (otonan, potong gigi)'],['bangun','Membangun / Pemelaspas']];
+const dn=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/864e5);
+const isoOf=n=>new Date(n*864e5).toISOString().slice(0,10);
+function elong(n){ // elongasi bulan-matahari (derajat) pada 12.00 WITA = 04.00 UTC
+  const T=((n+4/24)+2440587.5-2451545)/36525,r=Math.PI/180,s=x=>Math.sin(x*r);
+  const D=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T;
+  const e=D+6.288774*s(Mp)+1.274027*s(2*D-Mp)+0.658314*s(2*D)+0.213618*s(2*Mp)-0.185116*s(M)-1.915*s(M)-0.02*s(2*M);
+  return((e%360)+360)%360;
+}
+const tithiN=n=>Math.floor(elong(n)/12)+1;
+const BCACHE={};
+function bali(iso){
+  if(BCACHE[iso])return BCACHE[iso];
+  const [y,m,d]=iso.split('-').map(Number),n=dn(y,m,d),pd=(((n-dn(2025,11,19))+73)%210+210)%210;
+  const wk=Math.floor(pd/7),sp=pd%7,pc=(pd+1)%5,tr=pd%3,t=tithiN(n),t0=tithiN(n-1),t1=tithiN(n+1);
+  const purnama=(t===15&&t0!==15)||(t===14&&t1===16)||(t0===15&&t===15&&false);
+  const tilem=(t===30&&t0!==30)||(t===29&&t1===1);
+  const ingk=wk<=5?'Wong':wk<=11?'Sato':wk<=17?'Mina':wk<=23?'Manuk':wk<=28?'Taru':'Buku';
+  const o={iso,n,pd,wk,wuku:WUKU[wk],sp,sapta:SAPTA[sp],hari:HARI_ID[new Date(n*864e5).getUTCDay()],pc,panca:PANCA[pc],tr,tri:TRI[tr],tithi:t,purnama,tilem,ingkel:ingk,kk:tr===2&&pc===4,ak:sp===2&&pc===4,raya:[],penting:[]};
+  const R=(nm,big)=>{o.raya.push({n:nm,big:!!big})},P=nm=>o.penting.push(nm);
+  const at=(w,s,p)=>o.wk===w&&o.sp===s&&(p==null||o.pc===p);
+  if(at(0,0,1))R('Banyu Pinaruh');if(at(0,1))R('Soma Ribek');if(at(0,2))R('Sabuh Mas');if(at(0,3,4))R('Pagerwesi',1);
+  if(at(29,6,0))R('Saraswati',1);
+  if(at(1,6,4))R('Tumpek Landep',1);if(at(6,6,4))R('Tumpek Uduh / Bubuh',1);if(at(16,6,4))R('Tumpek Krulut (Kasih)',1);if(at(21,6,4))R('Tumpek Kandang',1);if(at(26,6,4))R('Tumpek Wayang',1);
+  if(at(9,4,3))R('Sugihan Jawa');if(at(9,5,4))R('Sugihan Bali');
+  if(at(10,0,1))R('Penyekeban');if(at(10,1,2))R('Penyajaan Galungan');if(at(10,2,3))R('Penampahan Galungan',1);if(at(10,3,4))R('Galungan',1);if(at(10,4,0))R('Umanis Galungan',1);
+  if(at(11,6,4))R('Kuningan',1);if(at(15,3,4))R('Pegat Uwakan');
+  if(o.ak&&!o.raya.length)P('Anggara Kasih');
+  if(o.kk)P('Kajeng Kliwon');
+  if(sp===3&&pc===4&&!o.raya.length)P('Buda Kliwon');
+  if(sp===3&&pc===3)P('Buda Cemeng');
+  if(NYEPI[iso])R('Hari Raya Nyepi',1);
+  if(NYEPI[isoOf(n+1)])P('Tilem Kesanga · Pangrupukan (Tawur Kesanga)');
+  if(purnama)P('Purnama');if(tilem)P('Tilem');
+  o.dewasa=dewasa(o);
+  return BCACHE[iso]=o;
+}
+function dewasa(o){
+  const big=o.raya.some(r=>r.big),res={};
+  KEP_DEWASA.forEach(([k])=>{
+    const bad=[],good=[];
+    if(big&&k!=='dewa')bad.push('hari suci: '+o.raya.filter(r=>r.big).map(r=>r.n).join(', '));
+    if(o.kk&&k!=='pitra'&&k!=='dewa')bad.push('Kajeng Kliwon');
+    if(o.ak&&(k==='wiwaha'||k==='manusa'||k==='bangun'))bad.push('Anggara Kasih');
+    if(o.tilem&&(k==='wiwaha'||k==='manusa'||k==='bangun'))bad.push('Tilem');
+    if(o.ingkel==='Wong'&&(k==='wiwaha'||k==='manusa'))bad.push('Ingkel Wong');
+    if(o.ingkel==='Taru'&&k==='bangun')bad.push('Ingkel Taru');
+    if(o.ingkel==='Buku'&&k==='bangun')bad.push('Ingkel Buku');
+    if(o.purnama&&(k==='dewa'||k==='wiwaha'||k==='manusa'))good.push('Purnama');
+    if(o.tilem&&k==='pitra')good.push('Tilem');
+    if(['Buda','Wrespati','Sukra'].includes(o.sapta)&&['Umanis','Paing'].includes(o.panca)&&k!=='pitra')good.push(o.sapta+' '+o.panca+' (dewasa ayu umum)');
+    res[k]={lv:bad.length?'x':good.length?'b':'c',bad,good};
+  });
+  return res;
+}
+const LV={b:['Baik','L'],c:['Cukup','G'],x:['Hindari','BL']};
+let calY=0,calM=0,calSel='',calK='wiwaha';
+function calInit(){if(!calY){const t=today().split('-');calY=+t[0];calM=+t[1]}if(!calSel)calSel=today()}
+function calMove(d){calM+=d;if(calM>12){calM=1;calY++}if(calM<1){calM=12;calY--}rKalender()}
+function calTags(o){return[...o.raya.map(r=>r.n),...o.penting].join(' · ')}
+function rKalender(){
+  calInit();
+  const first=new Date(Date.UTC(calY,calM-1,1)),start=first.getUTCDay(),nd=new Date(Date.UTC(calY,calM,0)).getUTCDate(),td=today();
+  const ag={};S.agenda.forEach(a=>{if(a.tanggal)(ag[a.tanggal]=ag[a.tanggal]||[]).push(a)});
+  let cells='';for(let i=0;i<start;i++)cells+='<div class="kc off"></div>';
+  const list=[];
+  for(let d=1;d<=nd;d++){
+    const iso=`${calY}-${String(calM).padStart(2,'0')}-${String(d).padStart(2,'0')}`,o=bali(iso);
+    const mk=(o.purnama?'🌕':'')+(o.tilem?'🌑':'');
+    const big=o.raya.some(r=>r.big),any=o.raya.length||o.kk||o.ak;
+    if(o.raya.length||o.purnama||o.tilem)list.push(o);
+    cells+=`<button class="kc ${iso===td?'td':''} ${iso===calSel?'sel':''} ${big?'big':''} ${(start+d-1)%7===0?'sun':''}" onclick="calSel='${iso}';rKalender()" aria-label="${d} ${BLN[calM-1]}"><b>${d}</b><small>${o.sapta.slice(0,3)} ${o.panca}</small><span class="mk">${mk}${o.kk?'<i class="kk" title="Kajeng Kliwon"></i>':''}${o.raya.length?'<i class="rd" title="Hari raya"></i>':''}${ag[iso]?'<i class="ag" title="Agenda Dadya"></i>':''}</span></button>`;
+  }
+  const o=bali(calSel),dt=new Date(calSel+'T00:00:00');
+  const dw=KEP_DEWASA.map(([k,l])=>{const r=o.dewasa[k],[tx,cl]=LV[r.lv];return `<div class="dwr"><span class="tag ${cl}">${tx}</span><div><b>${l}</b>${r.bad.length?`<small>Pertimbangan: ${esc(r.bad.join('; '))}</small>`:''}${r.good.length?`<small>Pendukung: ${esc(r.good.join('; '))}</small>`:''}</div></div>`}).join('');
+  const ags=(ag[calSel]||[]).map(a=>`<div class="li"><div class="ic" style="background:var(--brand)">${svg('calendar')}</div><div class="tx"><b>${esc(a.kegiatan)}</b><small>${esc(a.waktu||'')} ${a.tempat?'· '+esc(a.tempat):''}</small></div></div>`).join('');
+  // hari baik bulan ini untuk keperluan terpilih
+  const baik=[];for(let d=1;d<=nd;d++){const x=bali(`${calY}-${String(calM).padStart(2,'0')}-${String(d).padStart(2,'0')}`);if(x.dewasa[calK].lv==='b')baik.push(x)}
+  $('#main').innerHTML=hero()+`
+  <div class="kalbar"><button class="b" onclick="calMove(-1)" aria-label="Bulan sebelumnya">‹</button><h3>${BLN[calM-1]} ${calY}</h3><button class="b" onclick="calMove(1)" aria-label="Bulan berikutnya">›</button><button class="b" onclick="calY=0;calSel='';rKalender()">Hari ini</button></div>
+  <div class="kgrid"><div class="kh sun">Min</div><div class="kh">Sen</div><div class="kh">Sel</div><div class="kh">Rab</div><div class="kh">Kam</div><div class="kh">Jum</div><div class="kh">Sab</div>${cells}</div>
+  <p class="hint">🌕 Purnama · 🌑 Tilem · <i class="rd inl"></i> hari raya · <i class="kk inl"></i> Kajeng Kliwon · <i class="ag inl"></i> agenda Dadya</p>
+  <div class="pn kdet"><h3>${o.hari}, ${dt.getDate()} ${BLN[dt.getMonth()]} ${dt.getFullYear()}</h3>
+    <div class="kw"><div><small>Wuku</small><b>${o.wuku}</b></div><div><small>Sapta Wara</small><b>${o.sapta}</b></div><div><small>Panca Wara</small><b>${o.panca}</b></div><div><small>Tri Wara</small><b>${o.tri}</b></div><div><small>Ingkel</small><b>${o.ingkel}</b></div></div>
+    ${calTags(o)?`<p class="ktag">${esc(calTags(o))}</p>`:'<p class="hint">Tidak ada hari raya pada tanggal ini.</p>'}
+    ${ags}
+    <div class="bab" style="margin-top:14px">Hari baik (dewasa) — panduan umum</div>${dw}
+    <p class="hint">Ini <b>panduan umum</b> (ala ayuning dewasa) dari wuku, wewaran, Purnama/Tilem. Penentuan hari pasti untuk pawiwahan, ngaben, dsb. tetap perlu dikonsultasikan dengan <b>sulinggih / pemangku</b>, karena juga memperhatikan sasih, otonan, dan keadaan yang bersangkutan. Purnama/Tilem adalah perkiraan hitungan; cocokkan dengan Kalender Bali cetak.</p></div>
+  <div class="pn" style="margin-top:14px"><div class="pnh"><h3>Cari hari baik bulan ini</h3><select id="calK">${KEP_DEWASA.map(([k,l])=>`<option value="${k}" ${k===calK?'selected':''}>${l}</option>`).join('')}</select></div>
+    ${baik.length?`<div class="chips2">${baik.map(x=>`<button class="b s" onclick="calSel='${x.iso}';rKalender()">${+x.iso.slice(8)} ${x.sapta.slice(0,3)} ${x.panca}</button>`).join('')}</div>`:'<p class="hint">Tidak ada hari yang tergolong baik umum bulan ini untuk keperluan tersebut.</p>'}</div>
+  <div class="pn" style="margin-top:14px"><h3>Hari raya & hari penting bulan ini</h3>${list.length?list.map(x=>`<div class="li click" onclick="calSel='${x.iso}';rKalender()"><div class="ic" style="background:var(--brand)">${+x.iso.slice(8)}</div><div class="tx"><b>${esc(calTags(x))}</b><small>${x.hari} ${x.panca} · Wuku ${x.wuku}</small></div></div>`).join(''):'<p class="hint">Tidak ada.</p>'}</div>`;
+  $('#calK').onchange=e=>{calK=e.target.value;rKalender()};
+}
+function kalUpcoming(days,max){const out=[],t0=dn(...today().split('-').map(Number));for(let i=0;i<=days&&out.length<max;i++){const o=bali(isoOf(t0+i));if(o.raya.length||o.purnama||o.tilem)out.push(o)}return out}
+function kalWidget(){
+  const o=bali(today()),up=kalUpcoming(45,5).filter(x=>x.iso!==o.iso||false);
+  const rel=x=>{const d=x.n-dn(...today().split('-').map(Number));return d===0?'Hari ini':d===1?'Besok':d+' hari lagi'};
+  return `<div class="pn kalw"><div class="pnh"><div><h3>Kalender Bali</h3><div class="sub">${o.hari}, ${fmtD(today())}</div></div><button class="mini" onclick="calY=0;calSel='';go('kalender')">Buka kalender</button></div>
+    <div class="kw"><div><small>Wuku</small><b>${o.wuku}</b></div><div><small>Sapta</small><b>${o.sapta}</b></div><div><small>Panca</small><b>${o.panca}</b></div><div><small>Tri</small><b>${o.tri}</b></div></div>
+    ${calTags(o)?`<p class="ktag">Hari ini: ${esc(calTags(o))}</p>`:''}
+    <div class="scroll" style="max-height:none">${up.filter(x=>x.iso!==o.iso).slice(0,4).map(x=>`<div class="li click" onclick="calSel='${x.iso}';calY=${+x.iso.slice(0,4)};calM=${+x.iso.slice(5,7)};go('kalender')"><div class="ic" style="background:var(--brand)">${+x.iso.slice(8)}</div><div class="tx"><b>${esc(calTags(x))}</b><small>${fmtD(x.iso)} · ${rel(x)}</small></div></div>`).join('')}</div></div>`;
+}
+/* Ringkasan teks untuk asisten AI (45 hari ke depan) */
+function kalenderAi(){
+  const t0=dn(...today().split('-').map(Number)),o=bali(today()),L=[`Hari ini ${o.hari} ${fmtD(today())}: Wuku ${o.wuku}, ${o.sapta} ${o.panca}, Tri Wara ${o.tri}, Ingkel ${o.ingkel}${calTags(o)?'; '+calTags(o):''}.`,'Hari raya & hari penting 60 hari ke depan:'];
+  for(let i=0;i<=60;i++){const x=bali(isoOf(t0+i));if(x.raya.length||x.purnama||x.tilem)L.push(`- ${x.iso} (${x.hari} ${x.panca}, Wuku ${x.wuku}): ${calTags(x)}`)}
+  KEP_DEWASA.forEach(([k,l])=>{const b=[];for(let i=0;i<=60&&b.length<10;i++){const x=bali(isoOf(t0+i));if(x.dewasa[k].lv==='b')b.push(`${x.iso} (${x.sapta.slice(0,3)} ${x.panca})`)}L.push(`Hari baik umum untuk ${l}: ${b.join(', ')||'tidak ada dalam 60 hari'}`)});
+  L.push('Hari yang sebaiknya DIHINDARI untuk pawiwahan (60 hari): '+(()=>{const b=[];for(let i=0;i<=60;i++){const x=bali(isoOf(t0+i));if(x.dewasa.wiwaha.lv==='x')b.push(x.iso.slice(5)+' '+x.dewasa.wiwaha.bad[0])}return b.join('; ')})());
+  return L.join('\n');
+}
+
+/* ================= KWITANSI DIGITAL (gambar) — khusus bendahara ================= */
+/* ---- Kwitansi massal: daftar semua yang sudah bayar; gambar dibuat saat baris diketuk ---- */
+const kwSentGet=()=>{try{return JSON.parse(localStorage.getItem('mp-kw-sent')||'{}')}catch(e){return{}}};
+function kwSentSet(k,v){const m=kwSentGet();if(v)m[k]=1;else delete m[k];try{localStorage.setItem('mp-kw-sent',JSON.stringify(m))}catch(e){}}
+function kwAllList(){
+  const L=[],P='Peturunan '+S.periode.nama,D='Iuran Duka '+S.periode.nama,lb=S.periode.label;
+  S.bayar.forEach(b=>{const items=[{u:P,v:num(b.peturunan)},{u:D,v:num(b.duka)}].filter(i=>i.v>0);if(items.length)L.push({key:lb+'|b|'+b.id,jenis:'Peturunan / Iuran Duka',nama:b.nama,items,tanggal:b.tanggal||today(),cara:b.cara||''})});
+  puniaNow().forEach(p=>{if(num(p.uang)>0)L.push({key:lb+'|p|'+p.id,jenis:'Dana Punia',nama:p.nama,items:[{u:'Dana Punia'+(p.barang?' (barang: '+p.barang+')':''),v:num(p.uang)}],tanggal:p.tanggal||today(),cara:'',ket:p.ket||''})});
+  return L.sort((a,b)=>norm(a.nama).localeCompare(norm(b.nama)));
+}
+let kwAllQ='',kwAllF='';
+window.kwAllDlg=()=>{
+  if(!isBend())return;
+  let d=$('#dKwAll');if(!d){d=document.createElement('dialog');d.id='dKwAll';d.style.width='min(720px,96vw)';document.body.appendChild(d)}
+  kwAllRender();if(!d.open)d.showModal();
+};
+function kwAllRender(){
+  const d=$('#dKwAll'),all=kwAllList(),sent=kwSentGet(),tot=all.length,ns=all.filter(x=>sent[x.key]).length;
+  const list=all.filter(x=>(!kwAllQ||norm(x.nama).includes(norm(kwAllQ)))&&(!kwAllF||(kwAllF==='S')===!!sent[x.key]));
+  d.innerHTML=`<div style="padding:18px"><h3 style="margin-top:0">Kwitansi semua yang sudah bayar</h3>
+  <p class="hint">${tot} pembayaran periode ini · ${ns} sudah ditandai terkirim. Ketuk <b>Buat</b> untuk membuat gambar kwitansi lalu kirim ke WhatsApp krama. Setelah terkirim, centang “Terkirim” agar tidak terkirim dua kali (tanda ini hanya tersimpan di perangkat ini).</p>
+  <div class="tools"><input id="kwaQ" placeholder="Cari nama…" value="${esc(kwAllQ)}"><select id="kwaF"><option value="">Semua</option><option value="B" ${kwAllF==='B'?'selected':''}>Belum terkirim</option><option value="S" ${kwAllF==='S'?'selected':''}>Sudah terkirim</option></select></div>
+  <div style="max-height:56vh;overflow:auto">${list.map(x=>{const k=kramaOf(x.nama),hp=k&&k.hp;return `<div class="li"><div class="tx"><b>${esc(x.nama)}</b><small>${esc(x.jenis)} · ${rp(x.items.reduce((a,i)=>a+i.v,0))} · ${fmtD(x.tanggal)}${hp?'':' · <span style="color:#b3261e">nomor WA belum ada</span>'}</small></div>
+    <label style="display:flex;gap:4px;align-items:center;font-size:13px"><input type="checkbox" data-k="${esc(x.key)}" ${sent[x.key]?'checked':''}>Terkirim</label> <button class="b s p" data-kw="${esc(x.key)}">Buat</button></div>`}).join('')||'<p class="hint">Tidak ada data.</p>'}</div>
+  <div class="act"><button type="button" class="b" data-close>Tutup</button></div></div>`;
+  $('#kwaQ').oninput=e=>{kwAllQ=e.target.value;const p=e.target.selectionStart;kwAllRender();const i=$('#kwaQ');i.focus();i.setSelectionRange(p,p)};
+  $('#kwaF').onchange=e=>{kwAllF=e.target.value;kwAllRender()};
+  d.querySelectorAll('[data-k]').forEach(i=>i.onchange=()=>{kwSentSet(i.dataset.k,i.checked);kwAllRender()});
+  d.querySelectorAll('[data-kw]').forEach(b=>b.onclick=async()=>{const x=all.find(y=>y.key===b.dataset.kw),k=kramaOf(x.nama);b.disabled=true;b.textContent='…';try{await kwBuat({...x,hp:k?k.hp:''})}finally{b.disabled=false;b.textContent='Buat'}});
+}
+
+function terbilang(n){n=Math.floor(n);const s=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
+  const f=n=>{if(n<12)return s[n];if(n<20)return f(n-10)+' belas';if(n<100)return f(Math.floor(n/10))+' puluh'+(n%10?' '+f(n%10):'');if(n<200)return 'seratus'+(n>100?' '+f(n-100):'');if(n<1000)return f(Math.floor(n/100))+' ratus'+(n%100?' '+f(n%100):'');if(n<2000)return 'seribu'+(n>1000?' '+f(n-1000):'');if(n<1e6)return f(Math.floor(n/1000))+' ribu'+(n%1000?' '+f(n%1000):'');if(n<1e9)return f(Math.floor(n/1e6))+' juta'+(n%1e6?' '+f(n%1e6):'');return f(Math.floor(n/1e9))+' miliar'+(n%1e9?' '+f(n%1e9):'')};
+  return n>0?f(n)+' rupiah':'nol rupiah'}
+const waNum=h=>{let d=String(h||'').replace(/\D/g,'');if(!d)return'';if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d};
+function kwWrap(c,t,w){const out=[];let l='';String(t).split(/\s+/).forEach(x=>{const y=l?l+' '+x:x;if(c.measureText(y).width>w&&l){out.push(l);l=x}else l=y});if(l)out.push(l);return out}
+function kwImage(k){
+  return new Promise(res=>{
+    const W=900,P=56,c=document.createElement('canvas'),x=c.getContext('2d'),SER='Georgia,"Times New Roman",serif';
+    const tot=k.items.reduce((a,i)=>a+num(i.v),0);
+    x.font='italic 26px '+SER;const tb=kwWrap(x,terbilang(tot),W-2*P-40);
+    const itemsH=k.items.reduce((a,i)=>{x.font='26px '+SER;return a+kwWrap(x,i.u,520).length*34+10},0);
+    const H=3000;c.width=W;c.height=H;
+    x.fillStyle='#fbf6ec';x.fillRect(0,0,W,H);
+    const draw=()=>{
+      let y=150;x.textAlign='center';x.fillStyle='#5a1a0d';x.font='bold 40px '+SER;x.fillText('KWITANSI PEMBAYARAN',W/2,y+40);
+      x.font='24px '+SER;x.fillStyle='#444';x.fillText('Dadya Panji Sakti · Desa Bungkulan',W/2,y+80);
+      y+=130;x.strokeStyle='#c8872a';x.lineWidth=2;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();
+      x.textAlign='left';x.fillStyle='#222';
+      const row=(a,b)=>{x.font='24px '+SER;x.fillStyle='#666';x.fillText(a,P,y+38);x.fillStyle='#111';x.font='bold 26px '+SER;const ls=kwWrap(x,b,W-P*2-230);ls.forEach((l,i)=>x.fillText(l,P+230,y+38+i*32));y+=Math.max(1,ls.length)*32+14};
+      y+=6;row('No. Kwitansi',k.nomor);row('Tanggal',k.tanggalTxt);row('Diterima dari',k.nama);if(k.cara)row('Cara bayar',k.cara);
+      y+=16;x.fillStyle='#8c2f1b';x.fillRect(P,y,W-2*P,44);x.fillStyle='#fff';x.font='bold 24px '+SER;x.fillText('Untuk pembayaran',P+14,y+31);x.textAlign='right';x.fillText('Jumlah',W-P-14,y+31);x.textAlign='left';y+=44;
+      k.items.forEach(i=>{x.font='26px '+SER;const ls=kwWrap(x,i.u,520);x.fillStyle='#111';ls.forEach((l,j)=>x.fillText(l,P+14,y+36+j*34));x.textAlign='right';x.font='bold 26px '+SER;x.fillText(rp(i.v),W-P-14,y+36);x.textAlign='left';y+=ls.length*34+10;x.strokeStyle='#ddd';x.lineWidth=1;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke()});
+      y+=18;x.fillStyle='#f3e6cf';x.fillRect(P,y,W-2*P,70);x.fillStyle='#5a1a0d';x.font='bold 30px '+SER;x.fillText('TOTAL',P+16,y+46);x.textAlign='right';x.font='bold 38px '+SER;x.fillText(rp(tot),W-P-16,y+48);x.textAlign='left';y+=70;
+      y+=14;x.fillStyle='#444';x.font='italic 26px '+SER;tb.forEach((l,i)=>x.fillText((i?'':'Terbilang: ')+l,P+(i?0:0),y+30+i*34));y+=tb.length*34+30;
+      if(k.ket){x.font='22px '+SER;x.fillStyle='#666';kwWrap(x,'Catatan: '+k.ket,W-2*P).forEach((l,i)=>{x.fillText(l,P,y+26+i*28);});y+=40}
+      y+=40;x.textAlign='center';x.fillStyle='#222';x.font='24px '+SER;x.fillText('Penerima,',W-P-170,y);x.font='bold 26px '+SER;x.fillText(k.penerima,W-P-170,y+110);x.font='22px '+SER;x.fillStyle='#666';x.fillText('Petengen (Bendahara)',W-P-170,y+142);
+      x.textAlign='left';x.font='italic 22px '+SER;x.fillStyle='#8c2f1b';x.fillText('Suksma, semoga bhakti Semeton',P,y+110);x.fillText('mendapat anugerah Ida Sang Hyang Widhi.',P,y+140);
+      const H2=Math.round(y+142+70),c2=document.createElement('canvas');c2.width=W;c2.height=H2;const x2=c2.getContext('2d');
+      x2.fillStyle='#fbf6ec';x2.fillRect(0,0,W,H2);x2.drawImage(c,0,0);
+      x2.strokeStyle='#8c2f1b';x2.lineWidth=8;x2.strokeRect(18,18,W-36,H2-36);x2.lineWidth=2;x2.strokeRect(34,34,W-68,H2-68);
+      c2.toBlob(b=>res({blob:b,url:URL.createObjectURL(b)}),'image/png');
+    };
+    const im=new Image();im.onload=()=>{x.drawImage(im,W/2-48,50,96,96);draw()};im.onerror=draw;im.src=LOGO;
+  });
+}
+let KW=null;
+function kwNomor(nama,tot,tgl){let h=0;const s=nama+'|'+tot+'|'+tgl;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 'KW-'+String(tgl).replace(/-/g,'')+'-'+String(h%10000).padStart(4,'0')}
+async function kwBuat(src){ // src:{nama,items,tanggal,cara,ket,hp}
+  const items=src.items.filter(i=>num(i.v)>0);if(!items.length){toast('Tidak ada nominal untuk dibuatkan kwitansi');return}
+  const tot=items.reduce((a,i)=>a+num(i.v),0),pet=S.krama.find(k=>/PETENGEN|BENDAHARA/.test(norm(k.peran)));
+  const k={nomor:kwNomor(src.nama,tot,src.tanggal),tanggalTxt:fmtD(src.tanggal),nama:src.nama,items,cara:src.cara||'',ket:src.ket||'',penerima:pet?pet.nama:'Bendahara'};
+  const r=await kwImage(k);if(KW&&KW.url)URL.revokeObjectURL(KW.url);
+  const teks=`Om Swastyastu ${src.nama},\nTerima kasih, pembayaran ${items.map(i=>i.u).join(' + ')} sebesar ${rp(tot)} telah kami terima pada ${fmtD(src.tanggal)}.\nTerlampir kwitansi digital (No. ${k.nomor}).\n\nDadya Panji Sakti – Petengen (Bendahara). Suksma 🙏`;
+  KW={...r,nomor:k.nomor,nama:src.nama,wa:waNum(src.hp),teks,file:'Kwitansi '+k.nomor+'.png'};
+  let d=$('#dKw');
+  if(!d){d=document.createElement('dialog');d.id='dKw';d.style.width='min(560px,96vw)';d.innerHTML='<div style="padding:18px"><h3 style="margin-top:0">Kwitansi digital</h3><img id="kwImg" alt="Kwitansi" style="width:100%;border-radius:12px;border:1px solid rgba(0,0,0,.15)"><p class="hint" id="kwInfo"></p><div class="act" style="flex-wrap:wrap"><button type="button" class="b p" id="kwShare">Bagikan gambar (WhatsApp)</button><button type="button" class="b" id="kwWA">Buka chat WhatsApp</button><button type="button" class="b" id="kwSave">Simpan gambar</button><button type="button" class="b" data-close>Tutup</button></div></div>';document.body.appendChild(d);
+    $('#kwShare').onclick=async()=>{const f=new File([KW.blob],KW.file,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:KW.teks});return}catch(e){if(e.name==='AbortError')return}}toast('Perangkat ini tidak bisa membagikan gambar langsung. Pakai “Simpan gambar”, lalu lampirkan di WhatsApp.',6000)};
+    $('#kwWA').onclick=()=>{if(!KW.wa){toast('Nomor WhatsApp krama belum tersimpan di Data Krama',4000);return}window.open('https://wa.me/'+KW.wa+'?text='+encodeURIComponent(KW.teks),'_blank','noopener')};
+    $('#kwSave').onclick=()=>{const a=document.createElement('a');a.href=KW.url;a.download=KW.file;document.body.appendChild(a);a.click();a.remove()}}
+  $('#kwImg').src=KW.url;
+  $('#kwInfo').textContent=KW.wa?'WhatsApp tidak mengizinkan aplikasi mengirim gambar otomatis. Cara termudah di HP: ketuk “Bagikan gambar”, pilih WhatsApp, lalu pilih kontak '+src.nama+' (nomor '+KW.wa+'). Atau “Buka chat WhatsApp”, simpan gambar, lalu lampirkan.':'Nomor WhatsApp krama ini belum tersimpan di Data Krama, jadi tombol “Buka chat” tidak bisa dipakai. Gambar tetap bisa dibagikan atau disimpan.';
+  if(!d.open)d.showModal();
+}
+window.kwitansiDlg=(src,id,kode)=>{
+  if(!isBend())return;
+  let nama,tanggal,cara='',ket='',items=[],jenis=false;
+  if(src==='bayar'){const b=S.bayar.find(x=>x.id===id);if(!b)return;nama=b.nama;tanggal=b.tanggal||today();cara=b.cara||'';jenis=true}
+  else if(src==='punia'){const p=S.punia.find(x=>x.id===id);if(!p)return;nama=p.nama;tanggal=p.tanggal||today();ket=p.ket||'';items=[{u:'Dana Punia'+(p.barang?' (barang: '+p.barang+')':''),v:num(p.uang)}];if(!items[0].v){toast('Punia ini berupa barang (tanpa nominal uang), kwitansi tidak dibuat');return}}
+  else{const ev=S.kedukaan.find(e=>e.kode===kode),p=S.dukabayar.find(x=>x.kode===kode&&norm(x.nama)===norm(id));if(!ev||!p)return;nama=p.nama;tanggal=p.tanggal||today();items=[{u:'Iuran Kedukaan – '+ev.almarhum+' ('+fmtD(ev.tanggal)+')',v:num(p.jumlah)}]}
+  const k=kramaOf(nama),f=[];
+  if(jenis)f.push(['jenis','Isi kwitansi','select',{opts:['Peturunan + Iuran Duka','Peturunan saja','Iuran Duka saja']}]);
+  f.push(['tanggal','Tanggal pembayaran','date'],['hp','Nomor WhatsApp krama','text']);
+  openCustom('Kwitansi digital – '+nama,f,{jenis:'Peturunan + Iuran Duka',tanggal,hp:k?k.hp:''},async v=>{
+    if(jenis){const b=S.bayar.find(x=>x.id===id),p='Peturunan '+S.periode.nama,d='Iuran Duka '+S.periode.nama;
+      items=v.jenis==='Peturunan saja'?[{u:p,v:num(b.peturunan)}]:v.jenis==='Iuran Duka saja'?[{u:d,v:num(b.duka)}]:[{u:p,v:num(b.peturunan)},{u:d,v:num(b.duka)}]}
+    await kwBuat({nama,items,tanggal:v.tanggal||tanggal,cara,ket,hp:v.hp});
+  },'Kwitansi dibuat sebagai gambar dari data pembayaran yang tercatat. Nomor WhatsApp diambil dari Data Krama (bisa diubah di sini; perubahan di kolom ini tidak menyimpan ke Data Krama).','Buat Kwitansi');
+};
+
+/* ---------- PDF laporan lengkap (peturunan + iuran duka + dana punia + laporan keuangan) ---------- */
+function laporanHtml(){
+  const P=S.periode,ps=periodStats(),rows=ledgerRows(),E=esc;
+  const td=rows.reduce((a,r)=>a+num(r.debet),0),tk=rows.reduce((a,r)=>a+num(r.kredit),0),saldo=rows[rows.length-1].saldo;
+  const tp=sum('peturunan'),tdk=sum('duka'),pun=puniaNow(),tpu=puniaUang(),sisaTg=S.tunggakan.reduce((a,t)=>a+sisaTG(t),0);
+  const R=v=>`<td style="text-align:right">${v?rp(v):'-'}</td>`,H=(...a)=>'<tr>'+a.map(x=>`<th>${x}</th>`).join('')+'</tr>';
+  const per=[P.mulai?fmtD(P.mulai):'',P.selesai?fmtD(P.selesai):''].filter(Boolean).join(' s.d. ');
+  const head=t=>`<div style="font-size:9pt;color:#555">DADYA PANJI SAKTI · DESA BUNGKULAN</div><h2 style="margin:2px 0 2px;font-size:15pt">${t}</h2><div style="font-size:9.5pt;color:#444;margin-bottom:8px">${E(P.nama)}${per?' · '+per:''}</div>`;
+  const css=`<style>body{font-family:Arial,Helvetica,sans-serif;font-size:9.5pt;color:#111}table{width:100%;border-collapse:collapse;margin-top:4px}th{background:#ece4d8;border:1px solid #999;padding:4px 5px;text-align:left;font-size:9pt}td{border:1px solid #bbb;padding:3px 5px;vertical-align:top}.f td{font-weight:bold;background:#f6f1e9}.pb{page-break-before:always}</style>`;
+  const sum1=`<table style="width:70%"><tr><td>Target per krama</td>${R(TG())}</tr><tr><td>Krama wajib peturunan</td><td style="text-align:right">${ps.w} orang</td></tr><tr><td>Sudah lunas</td><td style="text-align:right">${ps.L} orang (${Math.round(ps.pct)}%)</td></tr><tr><td>Total peturunan</td>${R(tp)}</tr><tr><td>Total iuran duka</td>${R(tdk)}</tr><tr><td>Dana punia (uang)</td>${R(tpu)}</tr><tr><td>Sisa tunggakan periode lalu</td>${R(sisaTg)}</tr><tr class="f"><td>Saldo akhir</td>${R(saldo)}</tr></table>`;
+  const bay=S.bayar.map((b,i)=>`<tr><td>${i+1}</td><td>${E(b.nama)}${isWajib(b)?'':' (tidak wajib)'}</td>${R(b.peturunan)}<td>${lunas(b)?'Lunas':'Belum lunas'}</td><td>${fmtD(b.tanggal)}</td><td>${E(b.cara||'')}</td></tr>`).join('');
+  const duka=S.bayar.map((b,i)=>`<tr><td>${i+1}</td><td>${E(b.nama)}</td>${R(b.duka)}</tr>`).join('');
+  const pu=[...pun].sort((a,b)=>String(a.tanggal).localeCompare(String(b.tanggal))).map((p,i)=>`<tr><td>${i+1}</td><td>${fmtD(p.tanggal)}</td><td>${E(p.nama)}</td>${R(p.uang)}<td>${E(p.barang||'')}</td><td>${E(p.ket||'')}</td></tr>`).join('');
+  const led=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${fmtD(r.tanggal)}</td><td>${E(r.bidang||'')}</td><td>${E(r.uraian||'')}</td>${R(r.debet)}${R(r.kredit)}<td style="text-align:right"><b>${rp(r.saldo)}</b></td><td>${E(r.ket||'')}</td></tr>`).join('');
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Laporan Keuangan Lengkap</title>${css}</head><body>
+  ${head('Laporan Keuangan Lengkap')}${sum1}
+  <p style="font-size:9pt;color:#555;margin-top:10px">Berisi: 1. Rincian Peturunan · 2. Rincian Iuran Duka · 3. Dana Punia · 4. Laporan Keuangan. Dicetak ${fmtD(today())}.</p>
+  <div class="pb">${head('1. Rincian Peturunan')}<table>${H('No','Nama','Peturunan','Status','Tgl Bayar','Cara')}${bay}<tr class="f"><td colspan="2">Jumlah</td>${R(tp)}<td colspan="3"></td></tr></table></div>
+  <div class="pb">${head('2. Rincian Iuran Duka')}<table style="width:80%">${H('No','Nama','Iuran Duka')}${duka}<tr class="f"><td colspan="2">Jumlah</td>${R(tdk)}</tr></table></div>
+  <div class="pb">${head('3. Dana Punia')}<table>${H('No','Tanggal','Nama','Uang','Barang','Keterangan')}${pu||'<tr><td colspan="6">Belum ada catatan dana punia pada periode ini.</td></tr>'}<tr class="f"><td colspan="3">Jumlah uang</td>${R(tpu)}<td colspan="2"></td></tr></table></div>
+  <div class="pb">${head('4. Laporan Keuangan')}<table>${H('No','Tanggal','Bidang','Uraian','Pemasukan','Pengeluaran','Saldo','Keterangan')}${led}<tr class="f"><td colspan="4">Jumlah</td>${R(td)}${R(tk)}<td style="text-align:right">${rp(saldo)}</td><td></td></tr></table></div>
+  </body></html>`;
+}
+async function savePdf({nama,akses}){
+  if(!cfg.url){const w=window.open('','_blank');if(w){w.document.write(laporanHtml());w.document.close();setTimeout(()=>w.print(),400)}return}
+  toast('Membuat PDF…',120000);
+  const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'pdf',...credObj(),html:laporanHtml(),name:nama,akses})});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'Gagal membuat PDF');
+  S.arsip.push({id:uid(),nama,kategori:'Laporan Keuangan',tanggal:today(),akses,ket:'PDF gabungan: peturunan, iuran duka, dana punia, laporan keuangan',fid:j.id,ukuran:j.size});
+  changed();toast('PDF tersimpan di menu Arsip',4000);
+}
+window.pdfLaporanDlg=()=>{
+  if(!isBend())return;
+  openCustom('Simpan PDF Laporan Lengkap ke Arsip',[['nama','Nama dokumen','text',{req:1,full:1}],['akses','Akses','select',{opts:['PENGURUS','KRAMA']}]],{nama:'Laporan Keuangan Lengkap - '+S.periode.nama,akses:'PENGURUS'},async v=>{
+    try{await savePdf(v)}catch(e){toast('Gagal: '+e.message,6000)}
+  },'Satu PDF berisi rincian peturunan, iuran duka, dana punia, dan laporan keuangan periode berjalan. “Pengurus” = tidak dibagikan ke krama; “Krama” = dapat dibuka krama dari menu Arsip.','Buat PDF');
+};
 function rLaporan(){
   const rows=ledgerRows();
   const td=rows.reduce((a,r)=>a+num(r.debet),0),tk=rows.reduce((a,r)=>a+num(r.kredit),0);
-  $('#main').innerHTML=hero(`<button class="pill p adm" onclick="editLap()">${svg('plus')} Catat Transaksi</button>`)+`
+  $('#main').innerHTML=hero(`<button class="pill adm bo" onclick="pdfLaporanDlg()">${svg('file')} Simpan PDF Lengkap ke Arsip</button><button class="pill p adm" onclick="editLap()">${svg('plus')} Catat Transaksi</button>`)+`
   <div class="tw"><table><thead><tr><th>No</th><th>Tanggal</th><th>Bidang</th><th>Uraian</th><th class="n">Pemasukan</th><th class="n">Pengeluaran</th><th class="n">Saldo</th><th>Keterangan</th><th class="adm"></th></tr></thead><tbody>${
   rows.map((r,i)=>`<tr><td>${i+1}</td><td>${fmtD(r.tanggal)}</td><td>${esc(r.bidang)}</td><td class="w">${esc(r.uraian)}</td><td class="n">${r.debet?rp(r.debet):''}</td><td class="n">${r.kredit?rp(r.kredit):''}</td><td class="n"><b>${rp(r.saldo)}</b></td><td class="w ${r.auto?'auto':''}">${esc(r.ket)}</td><td class="adm">${r.auto==='awal'?`<button class="b s" onclick="editSaldo()">Ubah</button>`:r.auto?'':`<button class="b s" onclick="editLap('${r.id}')">Ubah</button> <button class="b s" onclick="delLap('${r.id}')">Hapus</button>`}</td></tr>`).join('')}</tbody>
   <tfoot><tr><td colspan="4">Jumlah</td><td class="n">${rp(td)}</td><td class="n">${rp(tk)}</td><td class="n">${rp(rows[rows.length-1].saldo)}</td><td colspan="2"></td></tr></tfoot></table></div>`;
@@ -1071,7 +1388,7 @@ function rKedukaan(){
       <div class="adm" style="margin-top:12px"><button class="b s" onclick="editDuka('${ev.id}')">Ubah kejadian</button> <button class="b s" onclick="delDuka('${ev.id}')">Hapus kejadian</button></div></div>
     <div class="tools" style="margin-top:16px"><input id="dkq" placeholder="Cari nama krama…" value="${esc(dkq)}"><select id="dkf"><option value="">Semua</option><option value="BL" ${dkf==='BL'?'selected':''}>Belum bayar</option><option value="L" ${dkf==='L'?'selected':''}>Sudah bayar</option></select></div>
     <div class="tw"><table><thead><tr><th>No</th><th>Nama krama</th><th>Peran</th><th>Status</th><th class="n">Dibayar</th><th>Tanggal</th><th class="adm"></th></tr></thead><tbody>${
-      ps.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.nama)}</td><td>${esc(p.k?p.k.peran:'')}</td><td><span class="tag ${p.pay?'L':'BL'}">${p.pay?'Sudah':'Belum'}</span></td><td class="n">${p.pay?rp(p.pay.jumlah):'–'}</td><td>${p.pay?fmtD(p.pay.tanggal):''}</td><td class="adm">${p.pay?`<button class="b s" onclick="dkBayar('${ev.kode}','${esc(p.nama).replace(/'/g,'&#39;')}',true)">Batalkan</button>`:`<button class="b s p" onclick="dkBayar('${ev.kode}','${esc(p.nama).replace(/'/g,'&#39;')}')">Catat bayar</button>`}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Tidak ada data</td></tr>'}</tbody>
+      ps.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.nama)}</td><td>${esc(p.k?p.k.peran:'')}</td><td><span class="tag ${p.pay?'L':'BL'}">${p.pay?'Sudah':'Belum'}</span></td><td class="n">${p.pay?rp(p.pay.jumlah):'–'}</td><td>${p.pay?fmtD(p.pay.tanggal):''}</td><td class="adm">${p.pay?`<button class="b s bo" onclick="kwitansiDlg('duka','${esc(p.nama).replace(/'/g,'&#39;')}','${ev.kode}')">Kwitansi</button> <button class="b s" onclick="dkBayar('${ev.kode}','${esc(p.nama).replace(/'/g,'&#39;')}',true)">Batalkan</button>`:`<button class="b s p" onclick="dkBayar('${ev.kode}','${esc(p.nama).replace(/'/g,'&#39;')}')">Catat bayar</button>`}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Tidak ada data</td></tr>'}</tbody>
       <tfoot><tr><td colspan="4">Jumlah</td><td class="n">${rp(s.got)}</td><td colspan="2"></td></tr></tfoot></table></div>`;
   }
   $('#main').innerHTML=hero(`<button class="pill p adm" onclick="editDuka()">${svg('plus')} Catat Kedukaan</button>`)+`
@@ -1483,10 +1800,14 @@ window.editPeriode=()=>{
 window.periodeBaru=()=>{
   if(!admin)return;
   const ps=periodStats(),w=S.bayar.filter(isWajib),bl=w.filter(b=>!lunas(b)),kur=bl.reduce((a,b)=>a+TG()-total(b),0),saldo=ledgerRows().slice(-1)[0].saldo;
-  openCustom('Tutup Periode & Mulai Periode Baru',[['nama','Nama periode baru','text',{req:1,full:1}],['label','Label singkat','text',{req:1}],['target','Target per krama (Rp)','number',{req:1}],['mulai','Tanggal mulai','date'],['selesai','Tanggal selesai','date']],{nama:'',label:'',target:TG(),mulai:today(),selesai:''},v=>{
+  openCustom('Tutup Periode & Mulai Periode Baru',[['nama','Nama periode baru','text',{req:1,full:1}],['label','Label singkat','text',{req:1}],['target','Target per krama (Rp)','number',{req:1}],['mulai','Tanggal mulai','date'],['selesai','Tanggal selesai','date']],{nama:'',label:'',target:TG(),mulai:today(),selesai:''},async v=>{
     if(norm(v.label)===norm(S.periode.label)){toast('Label periode baru harus berbeda');return}
     if(!confirm(`Tutup periode “${S.periode.nama}”?\n\n• Rekap disimpan ke Riwayat Periode\n• ${bl.length} krama belum lunas (${rp(kur)}) menjadi Tunggakan\n• Pembayaran peturunan/duka dikosongkan\n• Transaksi manual dikosongkan; saldo ${rp(saldo)} dibawa sebagai saldo awal\n\nCadangan otomatis diunduh lebih dulu.`))return;
     downloadBackup();
+    if(cfg.url&&confirm('Simpan dulu PDF laporan lengkap periode ini ke menu Arsip? (disarankan)\n\nOK = simpan PDF (akses Pengurus)\nBatal = lewati')){
+      try{await savePdf({nama:'Laporan Keuangan Lengkap - '+S.periode.nama,akses:'PENGURUS'})}
+      catch(e){if(!confirm('PDF gagal disimpan: '+e.message+'\n\nTetap tutup periode tanpa PDF?'))return}
+    }
     const p=S.periode;
     S.riwayat.push({id:uid(),label:p.label,nama:p.nama,mulai:p.mulai,selesai:p.selesai,wajib:ps.w,lunas:ps.L,target:TG(),peturunan:sum('peturunan'),duka:sum('duka'),punia:puniaUang(),tunggakan:kur,saldo,ditutup:today()});
     bl.forEach(b=>{const k=TG()-total(b);if(k>0)S.tunggakan.push({id:uid(),nama:b.nama,periode:p.nama,jumlah:k,dibayar:0,tanggal:'',ket:'Otomatis dari penutupan periode'})});
@@ -1804,6 +2125,7 @@ function chInit(){
 }
 function chLocal(q){
   const n=norm(q),has=r=>r.test(q.toLowerCase());
+  if(has(/hari baik|dewasa|dewasa ayu|purnama|tilem|hari raya|kalender|wuku|wewaran/))return kalenderAi().split('\n').slice(0,14).join('\n');
   if(has(/saldo|kas\b/)){const r=ledgerRows().slice(-1)[0];return `Saldo kas Dadya saat ini **${rp(r.saldo)}** (periode ${S.periode.nama}).`}
   if(has(/belum (lunas|bayar)|menunggak|tunggak/)){
     const bl=S.bayar.filter(b=>isWajib(b)&&!lunas(b)),tg=S.tunggakan.filter(t=>sisaTG(t)>0);
@@ -1833,7 +2155,7 @@ async function chAsk(text){
   chAdd('user',text);const ty=chAdd('bot','','typing');let reply='',note='';
   if(cfg.url){
     try{
-      const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'chat',message:text,history:chHist.slice(-8)})});
+      const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'chat',message:text,history:chHist.slice(-8),...credObj(),kalender:kalenderAi()})});
       const j=await r.json();
       if(j.ok)reply=j.reply;
       else if(j.error==='AI_BELUM_AKTIF'){reply=chLocal(text);note='AI belum diaktifkan oleh bendahara — memakai pencarian sederhana'}
