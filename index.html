@@ -357,7 +357,7 @@ body:not(.bend) main.finpage .adm{display:none!important}
 .dwr{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid rgba(0,0,0,.08)}.dwr small{display:block;color:var(--muted)}.chips2{display:flex;flex-wrap:wrap;gap:6px}
 @media (max-width:480px){.kc{min-height:54px}.kc small{font-size:8px}.kc b{font-size:14px}}
 th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--brand)}th.srt-a::after{content:' ▲';font-size:9px}th.srt-d::after{content:' ▼';font-size:9px}
-.agc.sel{outline:2px solid var(--brand2)}.dncd{margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(200,135,42,.15);display:flex;justify-content:space-between;align-items:center;gap:10px}.dncd b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--brand)}.dncd.off b{color:var(--muted);font-size:16px}.dncd small{color:var(--muted)}.cd{font-variant-numeric:tabular-nums;font-weight:650}.rek{margin-top:10px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.05)}.rek b{display:block;font-size:18px}.rek small{display:block;color:var(--muted)}
+.agc.sel{outline:2px solid var(--brand2)}.dncd{margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(200,135,42,.15);display:flex;justify-content:space-between;align-items:center;gap:10px}.dncd b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--brand)}.dncd.off b{color:var(--muted);font-size:16px}.dncd small{color:var(--muted)}.dncount{font-variant-numeric:tabular-nums;font-weight:650}.rek{margin-top:10px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.05)}.rek b{display:block;font-size:18px}.rek small{display:block;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.chatfab::after{animation:none}.cm{animation:none}.typing i{animation:none}}
 
 /* ===== Paruman Online ===== */
@@ -1081,8 +1081,8 @@ const dnOpen=d=>d.status!=='Ditutup'&&dnEnd(d)>new Date();
 const dnPay=k=>S.donasibayar.filter(p=>p.kode===k);
 const dnGot=d=>dnPay(d.kode).reduce((a,p)=>a+num(p.jumlah),0);
 function fmtCd(ms){if(ms<=0)return 'Donasi ditutup';const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (d?d+' hari ':'')+p(h)+':'+p(m)+':'+p(x)}
-const cdSpan=d=>`<span class="cd" data-end="${dnEnd(d).getTime()}" data-st="${d.status==='Ditutup'?'x':''}">${d.status==='Ditutup'?'Donasi ditutup':fmtCd(dnEnd(d)-Date.now())}</span>`;
-setInterval(()=>document.querySelectorAll('.cd').forEach(e=>{e.textContent=e.dataset.st==='x'?'Donasi ditutup':fmtCd(+e.dataset.end-Date.now())}),1000);
+const cdSpan=d=>`<span class="dncount" data-end="${dnEnd(d).getTime()}" data-st="${d.status==='Ditutup'?'x':''}">${d.status==='Ditutup'?'Donasi ditutup':fmtCd(dnEnd(d)-Date.now())}</span>`;
+setInterval(()=>document.querySelectorAll('.dncount').forEach(e=>{e.textContent=e.dataset.st==='x'?'Donasi ditutup':fmtCd(+e.dataset.end-Date.now())}),1000);
 const rekTxt=d=>d.norek?`${d.bank||'Bank'} · ${d.norek}${d.atasnama?' a.n. '+d.atasnama:''}`:'';
 const rekLast=()=>{try{return JSON.parse(localStorage.getItem('mp-rek')||'{}')}catch(e){return{}}};
 const rekSave=(b,n,a)=>{try{localStorage.setItem('mp-rek',JSON.stringify({bank:b,norek:n,atasnama:a}))}catch(e){}};
