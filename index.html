@@ -357,6 +357,7 @@ body:not(.bend) main.finpage .adm{display:none!important}
 .dwr{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid rgba(0,0,0,.08)}.dwr small{display:block;color:var(--muted)}.chips2{display:flex;flex-wrap:wrap;gap:6px}
 @media (max-width:480px){.kc{min-height:54px}.kc small{font-size:8px}.kc b{font-size:14px}}
 th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--brand)}th.srt-a::after{content:' ▲';font-size:9px}th.srt-d::after{content:' ▼';font-size:9px}
+.agc.sel{outline:2px solid var(--brand2)}.dncd{margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(200,135,42,.15);display:flex;justify-content:space-between;align-items:center;gap:10px}.dncd b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--brand)}.dncd.off b{color:var(--muted);font-size:16px}.dncd small{color:var(--muted)}.cd{font-variant-numeric:tabular-nums;font-weight:650}.rek{margin-top:10px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.05)}.rek b{display:block;font-size:18px}.rek small{display:block;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.chatfab::after{animation:none}.cm{animation:none}.typing i{animation:none}}
 
 /* ===== Paruman Online ===== */
@@ -409,6 +410,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--brand)}th.srt-a:
     <button class="ni" data-t="tunggakan" data-ic="alert">Tunggakan <span class="nbadge" id="nbTG"></span></button>
     <button class="ni" data-t="punia" data-ic="heart">Dana Punia</button>
     <button class="ni" data-t="kedukaan" data-ic="flame">Kedukaan</button>
+    <button class="ni" data-t="donasi" data-ic="heart">Donasi Sukarela</button>
     <button class="ni" data-t="laporan" data-ic="file">Laporan Keuangan</button>
     <div class="cap">LAINNYA</div>
     <button class="ni" data-t="kalender" data-ic="calendar">Kalender Bali</button>
@@ -610,7 +612,7 @@ const SEED=[["I GUSTI BAGUS ALIT SIDI WACANA", "AKTIF", "KRAMA GEDE"], ["I GUSTI
 const SEED_BAYAR=["I GUSTI BAGUS BHAKTIYASA", "I GUSTI BAGUS WIDIARTANA", "I GUSTI NGURAH AGUNG", "I GUSTI NGURAH AGUNG SURYAPUTRA", "I GUSTI BAGUS WIRA PANDU WINATA", "I GUSTI BAGUS TRIDARWATA YATNA P.", "I GUSTI BAGUS MADE SURAWAN", "I GUSTI PUTU WIDIANA", "I GUSTI NYOMAN MUDIARTANA", "I GUSTI BAGUS PANJI WIRATMAJA", "I GUSTI BAGUS SUKMA ADIOKA", "I GUSTI NYOMAN WIDIARTA", "I GUSTI BAGUS ARYA KUSUMA", "I GUSTI NGURAH SATRIAWAN", "I GUSTI BAGUS SATRIADI", "I GUSTI BAGUS SUDHARMAYASA", "I GUSTI BAGUS WIARJANA", "I GUSTI KETUT PARIYASA", "I GUSTI NGURAH AGUNG SUARNADA", "I GUSTI NYOMAN WIDIASTAWA", "I GUSTI KETUT PERBAWA", "I GUSTI NYOMAN ALIT SUTAWAN", "I GUSTI NYOMAN SASHADI", "I GUSTI NGURAH WIARSA", "I GUSTI KETUT WIDIARJA", "I GUSTI NGURAH SUARYASA", "I GUSTI BAGUS PANJI WAHYU PERDANA", "I GUSTI MADE SILA AMBARA", "I GUSTI KETUT MAHENDRAYASA", "I GUSTI NGURAH PUTRA ATMAJA", "I GUSTI NGURAH JAGAD PALAKA", "I GUSTI BAGUS ANDY PRASTIKA", "I GUSTI BAGUS PANJI ARYA PUTRA", "I GUSTI MADE NGURAH SUTA WIBAWA", "I GUSTI BAGUS NITIYASA", "I GUSTI BAGUS HARI SUTA WIDYATMIKA", "I GUSTI BAGUS JANARDI", "I GUSTI BAGUS INDRAWAN PUTRA", "AGUS KRISNA INDRA", "I GUSTI NGURAH ADHI PRADITYA", "I GUSTI BAGUS SUDIARNA", "I GUSTI PUTU SUDIARCANA", "I GUSTI MADE WIRADITA", "I GUSTI MADE SUASTANA", "I GUSTI NYOMAN OKAYASA", "I GUSTI BAGUS RAI DOHAN", "I GUSTI PANJI DOHAN", "I GUSTI BAGUS KUMARA", "I GUSTI BAGUS NGURAH WISUDA", "I GUSTI BAGUS ALIT SOMANJAYA", "I GUSTI NYOMAN UGUYASA", "I GUSTI BAGUS NGURAH WIRATMAWAN", "I GUSTI BAGUS ALIT SIDI WACANA", "I GUSTI MADE SUDIARDANA", "I GUSTI KETUT BUDIARDI", "I GUSTI NYOMAN MARMAYA", "I GUSTI BAGUS PANJI WIDIATMAJA"];     // urutan nama pada sheet PETURUNAN
 const LS='merajan-panji-v2', LSC='merajan-panji-cfg';
 const PERAN_BEBAS=['KELIAN DADYA','PRAKANGGE'];
-const COLLS=['tunggakan','riwayat','agenda','aset','katalog','awig','arsip','galeri','kedukaan','dukabayar','paruman','hadir','rsvp'];
+const COLLS=['tunggakan','riwayat','agenda','aset','katalog','awig','arsip','galeri','kedukaan','dukabayar','donasi','donasibayar','paruman','hadir','rsvp'];
 
 const ICONS={
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
@@ -668,9 +670,9 @@ const credQ=()=>pw?'pw='+encodeURIComponent(pw):kc?'kepala='+encodeURIComponent(
 const logged=()=>!!(pw||kc);
 const isOps=r=>r==='bendahara'||r==='pengurus';
 let hpOpen=true,role='',myName='',vers={},pullT=0,snap={},pushing=false,again=false,pending=false;
-const FIN_KEYS=['bayar','punia','ledger','saldoAwal','periode','tunggakan','riwayat','kedukaan','dukabayar'];
+const FIN_KEYS=['bayar','punia','ledger','saldoAwal','periode','tunggakan','riwayat','kedukaan','dukabayar','donasi','donasibayar'];
 const OPS_KEYS=['krama','agenda','aset','katalog','awig','arsip','galeri','paruman','hadir'];
-const FIN_TABS=['ringkas','peturunan','tunggakan','punia','kedukaan','laporan'];
+const FIN_TABS=['ringkas','peturunan','tunggakan','punia','kedukaan','donasi','laporan'];
 const isBend=()=>admin&&role==='bendahara';
 function takeSnap(){snap={};FIN_KEYS.concat(OPS_KEYS).forEach(k=>{snap[k]=JSON.stringify(S[k])})}
 
@@ -678,7 +680,7 @@ function takeSnap(){snap={};FIN_KEYS.concat(OPS_KEYS).forEach(k=>{snap[k]=JSON.s
 function blank(){return{krama:[],bayar:[],punia:[],ledger:[],
   saldoAwal:{tanggal:'2026-12-06',uraian:'SALDO AWAL PER 6 DESEMBER 2026',nominal:8893675},
   periode:{nama:'Hari Raya Galungan Januari 2027',label:'Gal Jan 27',mulai:'',selesai:'',target:500000,sebelumnya:'Hari Raya Galungan Juni 2026'},
-  tunggakan:[],riwayat:[],agenda:[],aset:[],katalog:[],awig:[],arsip:[],galeri:[],kedukaan:[],dukabayar:[],paruman:[],hadir:[],rsvp:[]}}
+  tunggakan:[],riwayat:[],agenda:[],aset:[],katalog:[],awig:[],arsip:[],galeri:[],kedukaan:[],dukabayar:[],donasi:[],donasibayar:[],paruman:[],hadir:[],rsvp:[]}}
 function normalize(d){
   const b=blank();Object.keys(b).forEach(k=>{if(d[k]===undefined||d[k]===null)d[k]=b[k]});
   d.periode=Object.assign({},b.periode,Object.fromEntries(Object.entries(d.periode||{}).filter(([,v])=>v!==''&&v!==undefined)));
@@ -817,6 +819,7 @@ const HEAD={
   peturunan:['Peturunan','Peturunan dan iuran duka krama wajib'],
   tunggakan:['Data Tunggakan Peturunan','Tunggakan dari periode Galungan sebelumnya'],
   punia:['Dana Punia','Catatan punia berupa uang dan barang'],
+  donasi:['Donasi Sukarela','Sumbangan insidentil acara suka dan duka, lengkap dengan hitung mundur'],
   kedukaan:['Kedukaan','Catatan kedukaan krama dan iuran duka per kejadian'],
   paruman:['Paruman Online','Jadwal paruman, tautan Google Meet, daftar hadir dan notulen'],
   laporan:['Laporan Keuangan','Pemasukan, pengeluaran, dan saldo kas'],
@@ -861,7 +864,7 @@ function render(){
   const m=$('#main');
   if(loading){m.innerHTML='<div class="empty">Memuat data dari spreadsheet…</div>';return}
   m.classList.toggle('finpage',FIN_TABS.includes(tab));
-  ({kalender:rKalender,survei:rSurvei,saya:rSaya,keluarga:rKeluarga,ringkas:rRingkas,krama:rKrama,peturunan:rPeturunan,tunggakan:rTunggakan,punia:rPunia,kedukaan:rKedukaan,paruman:rParuman,laporan:rLaporan,agenda:rAgenda,aset:rAset,katalog:rKatalog,awig:rAwig,arsip:rArsip,galeri:rGaleri})[tab]();
+  ({kalender:rKalender,survei:rSurvei,saya:rSaya,keluarga:rKeluarga,ringkas:rRingkas,krama:rKrama,peturunan:rPeturunan,tunggakan:rTunggakan,punia:rPunia,kedukaan:rKedukaan,donasi:rDonasi,paruman:rParuman,laporan:rLaporan,agenda:rAgenda,aset:rAset,katalog:rKatalog,awig:rAwig,arsip:rArsip,galeri:rGaleri})[tab]();
   updateChrome();
   m.classList.toggle('noanim',!anim);m.classList.remove('pg');
   if(anim){
@@ -951,6 +954,7 @@ function rRingkas(){
     <div class="pn"><div class="pnh"><h3>Belum Lunas</h3><button class="mini" onclick="fs='BL';go('peturunan')">Lihat semua</button></div>
       <div class="scroll">${bl.length?bl.slice(0,12).map(b=>`<div class="li ${admin?'click':''}" ${admin?`onclick="editBayar('${b.id}')"`:''}><div class="ic" style="background:${colr(b.nama)}">${inis(b.nama)}</div><div class="tx"><b>${esc(b.nama)}</b><small>Kurang ${rp(TG()-total(b))}</small></div></div>`).join(''):'<div class="empty">Tidak ada</div>'}</div></div>
   </div>
+  ${dnWidget()}
   ${kalWidget()}
   <div class="row3">
     <div class="pn"><div class="pnh"><div><h3>Transaksi Terakhir</h3><div class="sub">Dari Laporan Keuangan</div></div><button class="mini" onclick="go('laporan')">Lihat semua</button></div>
@@ -1068,6 +1072,110 @@ new MutationObserver(()=>{
   document.querySelectorAll('#main .tw tbody').forEach(b=>[...b.rows].forEach((r,i)=>{if(r.dataset.o==null)r.dataset.o=i}));
   paintSort();
 }).observe($('#main'),{childList:true});
+
+/* ================= DONASI SUKARELA + PENGUMUMAN KE GRUP WA ================= */
+const DN_KAT=['Suka – Upacara / Kegiatan','Duka – Bantuan Kedukaan','Sosial / Lainnya'];
+let dnSel='';
+const dnEnd=d=>new Date((d.batas||'2100-01-01')+'T'+(d.jam||'23:59')+':00');
+const dnOpen=d=>d.status!=='Ditutup'&&dnEnd(d)>new Date();
+const dnPay=k=>S.donasibayar.filter(p=>p.kode===k);
+const dnGot=d=>dnPay(d.kode).reduce((a,p)=>a+num(p.jumlah),0);
+function fmtCd(ms){if(ms<=0)return 'Donasi ditutup';const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (d?d+' hari ':'')+p(h)+':'+p(m)+':'+p(x)}
+const cdSpan=d=>`<span class="cd" data-end="${dnEnd(d).getTime()}" data-st="${d.status==='Ditutup'?'x':''}">${d.status==='Ditutup'?'Donasi ditutup':fmtCd(dnEnd(d)-Date.now())}</span>`;
+setInterval(()=>document.querySelectorAll('.cd').forEach(e=>{e.textContent=e.dataset.st==='x'?'Donasi ditutup':fmtCd(+e.dataset.end-Date.now())}),1000);
+const rekTxt=d=>d.norek?`${d.bank||'Bank'} · ${d.norek}${d.atasnama?' a.n. '+d.atasnama:''}`:'';
+const rekLast=()=>{try{return JSON.parse(localStorage.getItem('mp-rek')||'{}')}catch(e){return{}}};
+const rekSave=(b,n,a)=>{try{localStorage.setItem('mp-rek',JSON.stringify({bank:b,norek:n,atasnama:a}))}catch(e){}};
+function rDonasi(){
+  const list=[...S.donasi].sort((a,b)=>(dnOpen(b)-dnOpen(a))||dnEnd(a)-dnEnd(b));
+  if(!list.find(d=>d.kode===dnSel))dnSel=list[0]?list[0].kode:'';
+  const ev=list.find(d=>d.kode===dnSel);
+  const tile=d=>{const got=dnGot(d),pct=num(d.target)?Math.min(100,got/num(d.target)*100):0;return `<div class="agc ${d.kode===dnSel?'sel':''}" onclick="dnSel='${d.kode}';rDonasi()"><div class="dt ${/Duka/.test(d.kategori)?'dk':''}"><b>${svg('heart')}</b></div><div class="tx"><b>${esc(d.judul)}</b><small>${esc(d.kategori)}</small><small>${dnOpen(d)?'⏳ '+cdSpan(d):'Ditutup'} · ${rp(got)}${num(d.target)?' / '+rp(d.target):''}</small>${num(d.target)?`<div class="dkbar"><i style="width:${pct}%"></i></div>`:''}</div></div>`};
+  let detail='<div class="pn empty">Belum ada donasi. Bendahara dapat membuatnya lewat tombol “Buat Donasi”.</div>';
+  if(ev){
+    const got=dnGot(ev),pay=dnPay(ev.kode),pct=num(ev.target)?Math.min(100,got/num(ev.target)*100):0,op=dnOpen(ev);
+    detail=`<div class="pn"><div class="dkhead"><div><h3>${esc(ev.judul)}</h3><div class="meta">${esc(ev.kategori)}${ev.ket?'<br>'+esc(ev.ket):''}<br>Batas: ${fmtD(ev.batas)} pukul ${esc(ev.jam||'23:59')} WITA</div></div>
+      <div class="dkbig"><b>${cu(got)}</b><small>${num(ev.target)?'terkumpul dari '+rp(ev.target):'terkumpul'} · ${pay.length} donatur</small></div></div>
+      <div class="dncd ${op?'':'off'}"><small>${op?'Sisa waktu':'Status'}</small><b>${op?cdSpan(ev):'Donasi ditutup'}</b></div>
+      ${num(ev.target)?`<div class="dkbar"><i style="width:${pct}%"></i></div>`:''}
+      ${ev.norek?`<div class="rek"><small>Transfer donasi ke</small><b>${esc(ev.bank||'')} ${esc(ev.norek)}</b><small>a.n. ${esc(ev.atasnama||'-')}</small><button class="b s" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(ev.norek).replace(/'/g,'')}').then(()=>toast('Nomor rekening disalin'))">Salin no. rekening</button></div>`:''}
+      <div class="adm bo" style="margin-top:12px"><button class="b s p" onclick="dnBayar('${ev.id}')">+ Catat donasi masuk</button> <button class="b s" onclick="editDonasi('${ev.id}')">Ubah</button> <button class="b s" onclick="dnToggle('${ev.id}')">${ev.status==='Ditutup'?'Buka kembali':'Tutup donasi'}</button> <button class="b s" onclick="waResend('donasi','${ev.id}')">Kirim ke WA</button> <button class="b s" onclick="delDonasi('${ev.id}')">Hapus</button></div></div>
+    <div class="bab">Daftar donatur</div>
+    <div class="tw"><table><thead><tr><th>No</th><th>Nama</th><th class="n">Jumlah</th><th>Tanggal</th><th>Keterangan</th><th class="adm"></th></tr></thead><tbody>${
+      pay.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.nama)}</td><td class="n">${rp(p.jumlah)}</td><td>${fmtD(p.tanggal)}</td><td class="w">${esc(p.ket)}</td><td class="adm"><button class="b s bo" onclick="kwitansiDlg('donasi','${p.id}')">Kwitansi</button> <button class="b s" onclick="dnBayar('${ev.id}','${p.id}')">Ubah</button> <button class="b s" onclick="dnDel('${p.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Belum ada donasi masuk</td></tr>'}</tbody>
+      <tfoot><tr><td colspan="2">Jumlah</td><td class="n">${rp(got)}</td><td colspan="3"></td></tr></tfoot></table></div>`;
+  }
+  $('#main').innerHTML=hero(`<button class="pill p adm bo" onclick="editDonasi()">${svg('plus')} Buat Donasi</button>`)+`
+  ${list.length?`<div class="bab">Daftar donasi sukarela (ketuk untuk rincian)</div><div class="agrid">${list.map(tile).join('')}</div>`:''}
+  ${detail}
+  <p class="hint">Donasi sukarela bersifat insidentil (acara suka maupun duka), dibuka oleh bendahara dengan batas waktu. Dana donasi dicatat terpisah dan tidak otomatis masuk Laporan Keuangan kas Dadya.</p>`;
+}
+window.editDonasi=id=>{
+  if(!isBend())return;
+  const ev=id&&S.donasi.find(x=>x.id===id),r=rekLast(),t7=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
+  openCustom(ev?'Ubah Donasi':'Buat Donasi Sukarela',[['judul','Judul / nama kegiatan','text',{req:1,full:1}],['kategori','Kategori','select',{opts:DN_KAT}],['ket','Keterangan singkat (opsional)','textarea',{full:1}],['durasi','Lama donasi dibuka','select',{opts:['Pakai tanggal di bawah','3 hari','7 hari','14 hari','30 hari']}],['batas','Batas tanggal','date',{req:1}],['jam','Batas jam (WITA)','time'],['target','Target dana (Rp, opsional)','number'],['bank','Bank tujuan','text'],['norek','Nomor rekening','text'],['atasnama','Atas nama','text',{full:1}]],
+    ev?{...ev,durasi:'Pakai tanggal di bawah'}:{kategori:DN_KAT[0],durasi:'7 hari',batas:t7,jam:'20:00',bank:r.bank||'',norek:r.norek||'',atasnama:r.atasnama||''},v=>{
+    const dd=/(\d+) hari/.exec(v.durasi);if(dd)v.batas=new Date(Date.now()+(+dd[1])*864e5).toISOString().slice(0,10);delete v.durasi;
+    if(v.norek)rekSave(v.bank,v.norek,v.atasnama);
+    if(ev)Object.assign(ev,v);else{const n={id:uid(),kode:'N'+Date.now().toString(36),status:'Buka',dibuka:new Date().toISOString(),...v};S.donasi.push(n);dnSel=n.kode;changed();toast('Donasi dibuka');waNotifOpen('donasi',n);return}
+    changed();toast('Tersimpan')},'Pilih “Lama donasi dibuka” agar batas tanggal terisi otomatis dari hari ini, atau pilih “Pakai tanggal di bawah”. Setelah disimpan, aplikasi menyiapkan pengumuman untuk grup WhatsApp Dadya.');
+};
+window.delDonasi=id=>{if(!isBend())return;const ev=S.donasi.find(x=>x.id===id);if(ev&&confirm(`Hapus donasi “${ev.judul}” beserta daftar donaturnya?`)){S.donasi=S.donasi.filter(x=>x.id!==id);S.donasibayar=S.donasibayar.filter(p=>p.kode!==ev.kode);dnSel='';changed()}};
+window.dnToggle=id=>{if(!isBend())return;const ev=S.donasi.find(x=>x.id===id);if(!ev)return;ev.status=ev.status==='Ditutup'?'Buka':'Ditutup';if(ev.status==='Buka'&&dnEnd(ev)<=new Date())toast('Batas waktu sudah lewat. Ubah batas tanggal agar donasi terbuka lagi.',5000);changed()};
+window.dnBayar=(kid,pid)=>{
+  if(!isBend())return;const ev=S.donasi.find(x=>x.id===kid),p=pid&&S.donasibayar.find(x=>x.id===pid);if(!ev)return;
+  openCustom(p?'Ubah Donasi Masuk':'Catat Donasi Masuk – '+ev.judul,[['nama','Nama donatur','text',{list:'dlNama',req:1,full:1}],['jumlah','Jumlah (Rp)','number',{req:1}],['tanggal','Tanggal','date'],['ket','Keterangan','text',{full:1}]],p||{tanggal:today()},v=>{
+    if(p)Object.assign(p,v);else S.donasibayar.push({id:uid(),kode:ev.kode,...v});changed();toast('Tersimpan')});
+};
+window.dnDel=id=>{if(isBend()&&confirm('Hapus catatan donasi ini?')){S.donasibayar=S.donasibayar.filter(p=>p.id!==id);changed()}};
+function dnWidget(){
+  const op=S.donasi.filter(dnOpen).sort((a,b)=>dnEnd(a)-dnEnd(b));if(!op.length)return '';
+  return `<div class="pn" style="margin-bottom:16px"><div class="pnh"><div><h3>Donasi Sukarela yang Sedang Dibuka</h3><div class="sub">Bantuan insidentil acara suka &amp; duka</div></div><button class="mini" onclick="go('donasi')">Lihat semua</button></div>
+  ${op.slice(0,3).map(d=>{const got=dnGot(d),pct=num(d.target)?Math.min(100,got/num(d.target)*100):0;return `<div class="li click" onclick="dnSel='${d.kode}';go('donasi')"><div class="ic" style="background:${/Duka/.test(d.kategori)?'#5b5b66':'var(--brand)'}">${svg('heart')}</div><div class="tx"><b>${esc(d.judul)}</b><small>⏳ ${cdSpan(d)} · terkumpul ${rp(got)}${num(d.target)?' / '+rp(d.target):''}</small>${num(d.target)?`<div class="dkbar"><i style="width:${pct}%"></i></div>`:''}</div></div>`}).join('')}</div>`;
+}
+
+/* ---- Pengumuman otomatis ke grup WhatsApp Dadya (disiapkan aplikasi, dikirim lewat WhatsApp di HP bendahara) ---- */
+const appUrl=()=>/^https?:/.test(location.href)?location.href.split('#')[0].split('?')[0]:'';
+const tglPanjang=iso=>{const d=new Date(iso+'T00:00:00');return isNaN(d)?'':d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const wewaranTxt=iso=>{try{const o=bali(iso);return `${o.sapta} ${o.panca}, Wuku ${o.wuku}${o.raya.length?' ('+o.raya.map(r=>r.n).join(', ')+')':''}`}catch(e){return ''}};
+function waMsg(jenis,it){
+  const H='Om Swastyastu 🙏\nSemeton Dadya Panji Sakti yang kami hormati,\n\n',url=appUrl(),
+    F='\n\nRincian lengkap dapat dilihat di aplikasi Dadya Panji Sakti'+(url?':\n'+url:'.')+'\n\nSuksma 🙏\nOm Shanti, Shanti, Shanti, Om\n_Dadya Panji Sakti · Desa Bungkulan_';
+  const rek=(b,n,a)=>n?`\n\n💳 *Transfer ke rekening:*\n${b||'Bank'}\nNo. Rek: *${n}*\na.n. ${a||'-'}`:'';
+  if(jenis==='donasi'){
+    const duka=/Duka/.test(it.kategori),sos=/Sosial/.test(it.kategori);
+    const buka=duka?`Dengan penuh rasa empati, Dadya membuka *Donasi Sukarela* untuk meringankan beban keluarga yang tertimpa musibah/duka:`:sos?`Dadya membuka *Donasi Sukarela* untuk kegiatan sosial berikut:`:`Dalam rangka pelaksanaan *upacara / kegiatan Dadya*, kami membuka *Donasi / Punia Sukarela* untuk kegiatan berikut:`;
+    return H+`${duka?'🕊️':'🌺'} *DONASI SUKARELA*\n\n${buka}\n\n*${it.judul}*${it.ket?'\n'+it.ket:''}\n\n⏳ Dibuka sampai: *${tglPanjang(it.batas)}, pukul ${it.jam||'23:59'} WITA*${num(it.target)?'\n🎯 Target dana: '+rp(it.target):''}\n\nBesaran donasi bersifat *sukarela, sesuai keikhlasan* Semeton.`+rek(it.bank,it.norek,it.atasnama)+`\n\nSetelah transfer, mohon konfirmasi nama dan jumlah kepada Bendahara agar dicatat dan dibuatkan kwitansi.`+F;
+  }
+  if(jenis==='duka'){
+    return H+`🕯️ *BERITA DUKA CITA*\n\nTelah berpulang ke hadapan Ida Sang Hyang Widhi Wasa:\n\n*${it.almarhum}*\n${it.krama?(it.hubungan&&it.hubungan!=='Krama'?it.hubungan+' dari ':'')+'keluarga krama *'+it.krama+'*':(it.hubungan||'')}\n🗓 ${tglPanjang(it.tanggal)}\n\nSemoga arwah beliau mendapat tempat yang layak di sisi-Nya, dan keluarga yang ditinggalkan diberikan ketabahan.\n_Om Swargantu, Moksantu, Sunyantu, Ksama Sampurna Ya Namah._${num(it.iuran)?`\n\nIuran kedukaan: *${rp(it.iuran)}* per krama.`:''}`+(it.rekening?`\n\n💳 *Transfer iuran/donasi ke rekening:*\n${it.rekening}\n\nSetelah transfer, mohon konfirmasi nama dan jumlah kepada Bendahara.`:'\n\nUntuk iuran/donasi, silakan menghubungi Bendahara.')+(it.ket?'\n\n'+it.ket:'')+F;
+  }
+  if(jenis==='agenda'){
+    return H+`📅 *AGENDA KEGIATAN DADYA*\n\n*${it.kegiatan}*\n\n🗓 ${tglPanjang(it.tanggal)}${it.tanggal?'\n🪔 '+wewaranTxt(it.tanggal):''}${it.waktu?'\n⏰ '+it.waktu:''}${it.tempat?'\n📍 '+it.tempat:''}${it.pj?'\n👤 Penanggung jawab: '+it.pj:''}${it.ket?'\n\n'+it.ket:''}\n\nMohon kehadiran dan dukungan Semeton sekalian.`+F;
+  }
+  if(jenis==='paruman'){
+    const l=safeLink(it.link);
+    return H+`💻 *PARUMAN ONLINE*\n\n*${it.topik}*\n\n🗓 ${tglPanjang(it.tanggal)}${it.tanggal?'\n🪔 '+wewaranTxt(it.tanggal):''}\n⏰ ${it.jam||'-'} WITA\n🔗 *Google Meet:*\n${l||'(tautan menyusul)'}${it.agenda?'\n\n*Pembahasan:*\n'+it.agenda:''}\n\nMohon Semeton hadir tepat waktu dan mengonfirmasi kehadiran melalui aplikasi.`+F;
+  }
+  return '';
+}
+const WAKEY='mp-wagrup';
+function waNotifOpen(jenis,it,delay=350){setTimeout(()=>{
+  const txt=waMsg(jenis,it);if(!txt)return;
+  let d=$('#dWa');
+  if(!d){d=document.createElement('dialog');d.id='dWa';d.style.width='min(620px,96vw)';
+    d.innerHTML='<div style="padding:18px"><h3 style="margin-top:0">Kirim pengumuman ke grup WhatsApp Dadya</h3><p class="hint" id="waHint"></p><textarea id="waTxt" rows="14" style="width:100%;border-radius:12px;padding:10px;font:inherit"></textarea><label class="hint" style="display:block;margin-top:8px">Tautan undangan grup WA Dadya (opsional, tersimpan di perangkat ini)<input id="waGrup" placeholder="https://chat.whatsapp.com/…" style="width:100%"></label><div class="act" style="flex-wrap:wrap"><button type="button" class="b p" id="waSend">Kirim ke WhatsApp</button><button type="button" class="b" id="waGo">Salin &amp; buka grup</button><button type="button" class="b" id="waCopy">Salin teks</button><button type="button" class="b" data-close>Lewati</button></div></div>';
+    document.body.appendChild(d);
+    $('#waSend').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent($('#waTxt').value),'_blank','noopener')};
+    $('#waCopy').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText($('#waTxt').value):Promise.reject()).then(()=>toast('Teks disalin')).catch(()=>{$('#waTxt').select();toast('Tekan Salin di keyboard')})};
+    $('#waGo').onclick=()=>{const g=$('#waGrup').value.trim();if(!/^https:\/\/chat\.whatsapp\.com\//i.test(g)){toast('Isi dulu tautan undangan grup (https://chat.whatsapp.com/…)',4000);return}try{localStorage.setItem(WAKEY,g)}catch(e){}
+      (navigator.clipboard?navigator.clipboard.writeText($('#waTxt').value):Promise.resolve()).finally(()=>{toast('Teks disalin. Tempel (paste) di grup.',5000);window.open(g,'_blank','noopener')})};
+  }
+  $('#waHint').textContent='Pengumuman sudah disusun otomatis. Periksa/ubah teksnya, lalu ketuk “Kirim ke WhatsApp” dan pilih grup Dadya. (WhatsApp tidak mengizinkan aplikasi mengirim ke grup sendiri tanpa persetujuan Anda.)';
+  $('#waTxt').value=txt;try{$('#waGrup').value=localStorage.getItem(WAKEY)||''}catch(e){}
+  if(!d.open)d.showModal();
+},delay)}
+window.waResend=(jenis,id)=>{const coll={donasi:'donasi',duka:'kedukaan',paruman:'paruman',agenda:'agenda'}[jenis],it=S[coll].find(x=>x.id===id);if(it)waNotifOpen(jenis,it,0)};
 
 /* ================= KALENDER BALI (dihitung di perangkat; tanpa server) =================
    Pawukon 210 hari berpatokan Galungan = Buda Kliwon Dungulan, 19 Nov 2025.
@@ -1276,6 +1384,7 @@ window.kwitansiDlg=(src,id,kode)=>{
   let nama,tanggal,cara='',ket='',items=[],jenis=false;
   if(src==='bayar'){const b=S.bayar.find(x=>x.id===id);if(!b)return;nama=b.nama;tanggal=b.tanggal||today();cara=b.cara||'';jenis=true}
   else if(src==='punia'){const p=S.punia.find(x=>x.id===id);if(!p)return;nama=p.nama;tanggal=p.tanggal||today();ket=p.ket||'';items=[{u:'Dana Punia'+(p.barang?' (barang: '+p.barang+')':''),v:num(p.uang)}];if(!items[0].v){toast('Punia ini berupa barang (tanpa nominal uang), kwitansi tidak dibuat');return}}
+  else if(src==='donasi'){const p=S.donasibayar.find(x=>x.id===id),dn=p&&S.donasi.find(x=>x.kode===p.kode);if(!p||!dn)return;nama=p.nama;tanggal=p.tanggal||today();ket=p.ket||'';items=[{u:'Donasi Sukarela – '+dn.judul,v:num(p.jumlah)}]}
   else{const ev=S.kedukaan.find(e=>e.kode===kode),p=S.dukabayar.find(x=>x.kode===kode&&norm(x.nama)===norm(id));if(!ev||!p)return;nama=p.nama;tanggal=p.tanggal||today();items=[{u:'Iuran Kedukaan – '+ev.almarhum+' ('+fmtD(ev.tanggal)+')',v:num(p.jumlah)}]}
   const k=kramaOf(nama),f=[];
   if(jenis)f.push(['jenis','Isi kwitansi','select',{opts:['Peturunan + Iuran Duka','Peturunan saja','Iuran Duka saja']}]);
@@ -1385,7 +1494,7 @@ function rKedukaan(){
       <div class="dkbig"><b>${cu(s.got)}</b><small>terkumpul dari ${rp(s.target)}</small></div></div>
       <div class="dkbar"><i style="width:${pct}%"></i></div>
       <small style="color:var(--muted)">${s.L} dari ${s.n} krama sudah membayar · belum: ${s.n-s.L} krama (${rp(Math.max(0,s.target-s.got))})</small>
-      <div class="adm" style="margin-top:12px"><button class="b s" onclick="editDuka('${ev.id}')">Ubah kejadian</button> <button class="b s" onclick="delDuka('${ev.id}')">Hapus kejadian</button></div></div>
+      <div class="adm" style="margin-top:12px"><button class="b s" onclick="editDuka('${ev.id}')">Ubah kejadian</button> <button class="b s" onclick="waResend('duka','${ev.id}')">Kirim ke WA</button> <button class="b s" onclick="delDuka('${ev.id}')">Hapus kejadian</button></div></div>
     <div class="tools" style="margin-top:16px"><input id="dkq" placeholder="Cari nama krama…" value="${esc(dkq)}"><select id="dkf"><option value="">Semua</option><option value="BL" ${dkf==='BL'?'selected':''}>Belum bayar</option><option value="L" ${dkf==='L'?'selected':''}>Sudah bayar</option></select></div>
     <div class="tw"><table><thead><tr><th>No</th><th>Nama krama</th><th>Peran</th><th>Status</th><th class="n">Dibayar</th><th>Tanggal</th><th class="adm"></th></tr></thead><tbody>${
       ps.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.nama)}</td><td>${esc(p.k?p.k.peran:'')}</td><td><span class="tag ${p.pay?'L':'BL'}">${p.pay?'Sudah':'Belum'}</span></td><td class="n">${p.pay?rp(p.pay.jumlah):'–'}</td><td>${p.pay?fmtD(p.pay.tanggal):''}</td><td class="adm">${p.pay?`<button class="b s bo" onclick="kwitansiDlg('duka','${esc(p.nama).replace(/'/g,'&#39;')}','${ev.kode}')">Kwitansi</button> <button class="b s" onclick="dkBayar('${ev.kode}','${esc(p.nama).replace(/'/g,'&#39;')}',true)">Batalkan</button>`:`<button class="b s p" onclick="dkBayar('${ev.kode}','${esc(p.nama).replace(/'/g,'&#39;')}')">Catat bayar</button>`}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Tidak ada data</td></tr>'}</tbody>
@@ -1406,10 +1515,10 @@ function rKedukaan(){
 window.editDuka=id=>{
   if(!admin)return;
   const ev=id&&S.kedukaan.find(x=>x.id===id);
-  openCustom(ev?'Ubah Kedukaan':'Catat Kedukaan',[['almarhum','Nama yang meninggal','text',{req:1,full:1}],['tanggal','Tanggal meninggal','date',{req:1}],['hubungan','Hubungan dengan krama','select',{opts:DK_HUB}],['krama','Krama / keluarga yang berduka','text',{list:'dlNama',req:1,full:1}],['iuran','Iuran per krama (Rp)','number',{req:1}],['ket','Keterangan','text',{full:1}]],
-    ev||{tanggal:today(),hubungan:'Krama',iuran:100000},v=>{
-    if(ev)Object.assign(ev,v);else{const n={id:uid(),kode:'D'+Date.now().toString(36),...v};S.kedukaan.push(n);dkSel=n.kode}
-    changed();toast('Tersimpan')},'Krama yang berduka tidak dikenai iuran pada kejadian ini. Iuran bawaan Rp 100.000 per krama.');
+  openCustom(ev?'Ubah Kedukaan':'Catat Kedukaan',[['almarhum','Nama yang meninggal','text',{req:1,full:1}],['tanggal','Tanggal meninggal','date',{req:1}],['hubungan','Hubungan dengan krama','select',{opts:DK_HUB}],['krama','Krama / keluarga yang berduka','text',{list:'dlNama',req:1,full:1}],['iuran','Iuran per krama (Rp)','number',{req:1}],['rekening','Rekening tujuan transfer (bank, no. rek, a.n.)','text',{full:1}],['ket','Keterangan','text',{full:1}]],
+    ev||{tanggal:today(),hubungan:'Krama',iuran:100000,rekening:(()=>{const r=rekLast();return r.norek?`${r.bank||''} ${r.norek} a.n. ${r.atasnama||''}`.trim():''})()},v=>{
+    let nw=null;if(ev)Object.assign(ev,v);else{nw={id:uid(),kode:'D'+Date.now().toString(36),...v};S.kedukaan.push(nw);dkSel=nw.kode}
+    changed();toast('Tersimpan');if(nw)waNotifOpen('duka',nw)},'Krama yang berduka tidak dikenai iuran pada kejadian ini. Iuran bawaan Rp 100.000 per krama.');
 };
 window.delDuka=id=>{
   if(!admin)return;const ev=S.kedukaan.find(x=>x.id===id);
@@ -1470,7 +1579,7 @@ function rParuman(){
       <div style="margin-top:10px"><small style="color:var(--muted)">Konfirmasi dari krama: <b>${rs.y}</b> akan hadir · <b>${rs.n}</b> tidak bisa hadir · ${rs.b} belum menjawab</small></div>
       ${ev.keputusan?`<div class="bab" style="margin-top:16px">Keputusan paruman</div><div class="pmtxt">${esc(ev.keputusan)}</div>`:''}
       ${ev.notulen?`<div class="bab" style="margin-top:16px">Notulen</div><div class="pmtxt">${esc(ev.notulen)}</div>`:''}
-      <div class="adm" style="margin-top:12px"><button class="b s" onclick="editParuman('${ev.id}')">Ubah / isi notulen</button> <button class="b s" onclick="delParuman('${ev.id}')">Hapus</button></div></div>
+      <div class="adm" style="margin-top:12px"><button class="b s" onclick="editParuman('${ev.id}')">Ubah / isi notulen</button> <button class="b s" onclick="waResend('paruman','${ev.id}')">Kirim ke WA</button> <button class="b s" onclick="delParuman('${ev.id}')">Hapus</button></div></div>
     ${open?`<div class="pn" style="margin-top:16px"><h3>Konfirmasi Akan Hadir</h3><div class="sub">Beri tahu pengurus apakah Anda akan mengikuti paruman ini.</div>
       ${me?`<div style="margin-bottom:10px">Halo, <b>${esc(me.nama)}</b>. Konfirmasi Anda: <span class="tag ${rsb(me.nama)==='Akan hadir'?'L':rsb(me.nama)?'BL':'ST'}">${rsb(me.nama)||'belum menjawab'}</span></div>
       <div class="pmbtn" style="justify-content:flex-start"><button class="b p" onclick="pmQuick('${ev.kode}','Akan hadir')">Saya akan hadir</button><button class="b" onclick="pmQuick('${ev.kode}','Tidak bisa hadir')">Tidak bisa hadir</button><button class="b s" onclick="pmForget()">Bukan Anda? Ganti</button></div>`
@@ -1526,8 +1635,8 @@ window.editParuman=id=>{
   openCustom(ev?'Ubah Paruman':'Jadwalkan Paruman',[['topik','Topik / nama paruman','text',{req:1,full:1}],['tanggal','Tanggal','date',{req:1}],['jam','Jam (WITA)','time'],['status','Status','select',{opts:PM_ST}],['link','Link Google Meet (https://meet.google.com/…)','text',{full:1}],['agenda','Acara / pembahasan','textarea',{rows:3}],['keputusan','Keputusan paruman','textarea',{rows:4}],['notulen','Notulen','textarea',{rows:6}]],
     ev||{tanggal:today(),jam:'19:00',status:'Terjadwal'},v=>{
     if(v.link&&!/^https?:\/\//i.test(v.link))v.link='https://'+v.link;
-    if(ev)Object.assign(ev,v);else{const n={id:uid(),kode:'P'+Date.now().toString(36),...v};S.paruman.push(n);pmSel=n.kode}
-    changed();toast('Tersimpan')},'Buat link lewat meet.google.com → “Rapat baru” → “Buat rapat untuk nanti”, lalu tempel di sini. Notulen dan keputusan bisa diisi setelah paruman selesai (ubah status menjadi Selesai).');
+    let nw=null;if(ev)Object.assign(ev,v);else{nw={id:uid(),kode:'P'+Date.now().toString(36),...v};S.paruman.push(nw);pmSel=nw.kode}
+    changed();toast('Tersimpan');if(nw)waNotifOpen('paruman',nw)},'Buat link lewat meet.google.com → “Rapat baru” → “Buat rapat untuk nanti”, lalu tempel di sini. Notulen dan keputusan bisa diisi setelah paruman selesai (ubah status menjadi Selesai).');
 };
 window.delParuman=id=>{if(!admin)return;const ev=S.paruman.find(x=>x.id===id);
   if(ev&&confirm(`Hapus paruman “${ev.topik}” beserta daftar hadirnya?`)){S.paruman=S.paruman.filter(x=>x.id!==id);S.hadir=S.hadir.filter(h=>h.kode!==ev.kode);pmSel='';changed()}};
@@ -1695,7 +1804,7 @@ window.openGen=(key,id,defaults)=>{
   if(!admin)return;
   const o=OPT[key],it=id&&S[o.coll].find(x=>x.id===id);
   openCustom((it?'Ubah ':'Tambah ')+o.label,o.f,it||defaults||{},v=>{
-    if(it)Object.assign(it,v);else S[o.coll].push({id:uid(),...v});changed();toast('Tersimpan');
+    let nw=null;if(it)Object.assign(it,v);else{nw={id:uid(),...v};S[o.coll].push(nw)}changed();toast('Tersimpan');if(nw&&key==='agenda')waNotifOpen('agenda',nw);
   });
 };
 window.delGen=(coll,id)=>{if(admin&&confirm('Hapus data ini?')){S[coll]=S[coll].filter(x=>x.id!==id);changed()}};
