@@ -786,12 +786,21 @@ async function push(){
     const j=await r.json();
     if(j.conflict){pushing=false;setSync('err','Bentrok dengan pengurus lain');toast(j.error);await pull(true,true);return}
     if(!j.ok)throw new Error(j.error||'Gagal');
-    vers=j.vers||vers;Object.assign(snap,sent);
+    vers=j.vers||vers;if(j.gen)lastGen=j.gen;Object.assign(snap,sent);
+    setTimeout(()=>{fetch(cfg.url+'?'+credQ()+'&_='+Date.now(),{cache:'no-store'}).catch(()=>{})},1200); // menghangatkan cache server agar pembaca berikutnya cepat
     setSync('ok','Tersimpan '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}));
   }catch(e){setSync('err','Gagal sinkron: '+e.message)}
   finally{pushing=false;if(again){again=false;push()}}
 }
-let lastPull=0;
+let lastPull=0,lastGen='',lastVer=0,lastBtn=0;
+/* Cek versi ringan: bila ada perubahan dari perangkat lain, data diperbarui otomatis tanpa menekan Muat Ulang */
+async function verCheck(){
+  if(!cfg.url||document.hidden||pushing||pending||document.querySelector('dialog[open]'))return;
+  if(Date.now()-lastVer<20000)return;lastVer=Date.now();
+  try{const r=await fetch(cfg.url+'?action=ver&_='+Date.now(),{cache:'no-store'}),j=await r.json();
+    if(j.ok&&j.gen&&lastGen&&j.gen!==lastGen){await pull(true);if(admin&&FAMALL)loadFam().then(()=>{if(tab==='keluarga'||tab==='survei')render()})}}catch(e){}
+}
+setInterval(verCheck,60000);
 async function pull(silent,fresh){
   if(!cfg.url){toast('Isi URL Apps Script di Pengaturan dulu');return}
   if(admin&&(pushing||pending)){if(!silent)toast('Menunggu penyimpanan selesai…');return}
@@ -801,7 +810,7 @@ async function pull(silent,fresh){
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||'Gagal');
     if(logged()){if(!j.role){clearAuth();refreshSyncLabel();toast('Sesi berakhir, silakan masuk lagi')}else{role=j.role;myName=j.nama||myName;admin=isOps(role)}}
-    lastPull=Date.now();vers=j.vers||{};pullT=j.t||0;hpOpen=j.hpOpen!==false;
+    lastPull=Date.now();lastGen=j.gen||lastGen;vers=j.vers||{};pullT=j.t||0;hpOpen=j.hpOpen!==false;
     if(j.data&&j.data.krama&&j.data.krama.length){
       ['krama','bayar','punia','ledger',...COLLS].forEach(k=>(j.data[k]||[]).forEach(x=>x.id=uid()));
       awigSeeded=false;S=normalize(j.data);hpLoaded=isBend();takeSnap();if(awigSeeded)snap.awig='';reconcile();if(admin)saveLocal();
@@ -1974,7 +1983,7 @@ $('#btnSet').onclick=()=>openForm($('#dSet'),$('#fSet'),cfg,v=>{
   cfg={url:APP_URL||v.url};saveCfg();refreshSyncLabel();render();
   if(cfg.url)pull(true);
 });
-$('#btnPull').onclick=()=>{closeSide();pull(false,true);
+$('#btnPull').onclick=()=>{closeSide();const dbl=Date.now()-lastBtn<15000;lastBtn=Date.now();if(dbl)toast('Membaca ulang langsung dari spreadsheet…',4000);pull(false,dbl);
   if(admin)loadFam().then(()=>{if(tab==='keluarga'||tab==='survei')render()});
   if(ME)loadMe().then(()=>{refreshSyncLabel();if(tab==='saya')render()})};
 $('#btnExport').onclick=downloadBackup;
@@ -2091,6 +2100,7 @@ async function boot(){
   setInterval(()=>{if(!admin)pull(true)},90000);
   document.addEventListener('visibilitychange',()=>{
     if(document.visibilityState!=='visible'||!cfg.url||document.querySelector('dialog[open]'))return;
+    verCheck();
     if(Date.now()-lastPull>120000){pull(true);
       if(admin&&FAMALL)loadFam().then(()=>{if(tab==='keluarga'||tab==='survei')render()});
       if(ME)loadMe().then(()=>{refreshSyncLabel();if(tab==='saya')render()})}
