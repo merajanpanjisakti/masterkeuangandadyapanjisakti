@@ -266,6 +266,82 @@ footer span{color:var(--muted);font-size:12.5px}
 .scrim{display:none}
 body:not(.admin) .adm{display:none!important}
 body:not(.bend) .bo{display:none!important}
+/* ===== silsilah ===== */
+/* ===== login baru ===== */
+#dLogin{width:min(430px,94vw);background:transparent;box-shadow:none;overflow:visible}
+#dLogin::backdrop{background:radial-gradient(circle at 25% 15%,rgba(200,135,42,.38),transparent 55%),radial-gradient(circle at 80% 85%,rgba(140,47,27,.5),transparent 50%),rgba(24,8,4,.82);backdrop-filter:blur(7px)}
+#dLogin form{padding:0}
+.lgcard{position:relative;overflow:hidden;border-radius:32px;padding:30px 26px 22px;color:#fbeed3;background:linear-gradient(160deg,#862815 0%,#561609 62%,#3a0d05 100%);box-shadow:0 34px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);border:1px solid rgba(255,214,150,.28)}
+.lgcard::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 0%,rgba(255,214,150,.05) 0 6deg,transparent 6deg 12deg);pointer-events:none}
+.lgcard .orb{position:absolute;border-radius:50%;filter:blur(34px);opacity:.55;pointer-events:none;animation:lgfloat 9s ease-in-out infinite}
+.lgcard .o1{width:190px;height:190px;background:#c8872a;top:-70px;right:-60px}
+.lgcard .o2{width:170px;height:170px;background:#b53a1e;bottom:-70px;left:-60px;animation-delay:-4s}
+.lgcard .o3{width:90px;height:90px;background:#ffd58a;top:42%;left:-30px;opacity:.28;animation-delay:-2s}
+.lgcard>*:not(.orb){position:relative;animation:lgin .65s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--d,0)*90ms + 120ms)}
+.lgx{position:absolute!important;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fbeed3;font-size:20px;line-height:1;cursor:pointer;z-index:2}
+.lglogo{width:96px;height:96px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%}
+.lglogo::before{content:'';position:absolute;width:112px;height:112px;border-radius:50%;background:conic-gradient(from 0deg,#ffd58a,transparent 30%,#c8872a 55%,transparent 80%,#ffd58a);animation:lgspin 5s linear infinite;-webkit-mask:radial-gradient(circle,transparent 52px,#000 53px);mask:radial-gradient(circle,transparent 52px,#000 53px)}
+.lglogo::after{content:'';position:absolute;width:96px;height:96px;border-radius:50%;box-shadow:0 0 38px rgba(255,200,110,.55);animation:lgpulse 2.8s ease-in-out infinite}
+.lglogo img{width:86px;height:86px;border-radius:50%;object-fit:cover;background:#fff2d8;position:relative;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.lgcard h3{text-align:center;margin:0;font-size:25px;letter-spacing:-.3px;color:#ffe2ae}
+.lgcard .sub{text-align:center;margin:2px 0 18px;font-size:13px;opacity:.82}
+.lgcard .f label{color:#f0cf9c;font-size:12px;letter-spacing:.3px}
+.lgcard .fw{position:relative}
+.lgcard .fw input{width:100%;padding:13px 44px 13px 15px;border-radius:15px;border:1px solid rgba(255,214,150,.28);background:rgba(255,255,255,.1);color:#fff6e4;font-size:16px;outline:none;transition:.2s;box-shadow:none}
+.lgcard .fw input::placeholder{color:rgba(255,236,205,.45)}
+.lgcard .fw input:focus{border-color:#ffd58a;background:rgba(255,255,255,.16);box-shadow:0 0 0 4px rgba(255,200,110,.18)}
+.lgcard .fw .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:none;color:#f0cf9c;cursor:pointer;font-size:17px}
+.lgcard .hint{color:#f0cf9c;opacity:.85}
+.lgcard .chk{display:flex;gap:8px;align-items:center;margin:4px 0 10px;font-size:12.5px;color:#f0cf9c}
+.lgcard .chk input{width:auto;accent-color:#c8872a}
+.lgcard #loginErr{color:#ffb59a;min-height:18px;margin:4px 0 8px;font-size:13px}
+.lgcard #loginErr.shake{animation:lgshake .45s}
+.lgbtn{width:100%;border:0;border-radius:16px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;color:#3a0d05;background:linear-gradient(135deg,#ffe2ae,#e3a547 55%,#c8872a);box-shadow:0 10px 26px rgba(200,135,42,.45);position:relative;overflow:hidden;transition:transform .15s}
+.lgbtn:active{transform:scale(.98)}
+.lgbtn::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:lgshine 3.2s ease-in-out infinite}
+.lglinks{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12.5px}
+.lglinks button{border:0;background:none;color:#ffd58a;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.lgcard .foot{text-align:center;margin:12px 0 0;font-size:11.5px;opacity:.7}
+@keyframes lgin{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes lgfloat{0%,100%{transform:translate(0,0)}50%{transform:translate(22px,-18px)}}
+@keyframes lgspin{to{transform:rotate(360deg)}}
+@keyframes lgpulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes lgshine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes lgshake{0%,100%{transform:none}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.lgcard *,.lgcard::before{animation:none!important}}
+.kart{max-width:100%;border-radius:16px}
+body:not(.lg) .lgo{display:none!important}
+.sil{overflow:auto;padding:18px 8px 24px;text-align:center;margin-top:14px;-webkit-overflow-scrolling:touch}
+.sil .in{display:inline-block;min-width:100%}
+.sil ul{display:flex;justify-content:center;padding:20px 0 0;margin:0;list-style:none;position:relative}
+.sil li{display:flex;flex-direction:column;align-items:center;position:relative;padding:20px 6px 0}
+.sil li::before,.sil li::after{content:'';position:absolute;top:0;right:50%;width:50%;height:20px;border-top:2px solid var(--brand2)}
+.sil li::after{right:auto;left:50%;border-left:2px solid var(--brand2)}
+.sil li:only-child::before,.sil li:only-child::after{display:none}
+.sil li:only-child{padding-top:20px}
+.sil li:first-child::before,.sil li:last-child::after{border:0 none}
+.sil li:last-child::before{border-right:2px solid var(--brand2);border-radius:0 8px 0 0}
+.sil li:first-child::after{border-radius:8px 0 0 0}
+.sil ul ul::before{content:'';position:absolute;top:0;left:50%;border-left:2px solid var(--brand2);height:20px}
+.sil>.in>ul{padding-top:0}.sil>.in>ul>li{padding-top:0}
+.sil>.in>ul>li::before,.sil>.in>ul>li::after{display:none}
+.sil .up{transform:rotate(180deg)}.sil .flip{transform:rotate(180deg)}
+.sil .rl{padding-top:0}
+.cp{display:flex;gap:6px;align-items:center;justify-content:center}
+.cp .nb+.nb{position:relative}
+.cp .nb+.nb::before{content:'';position:absolute;left:-7px;top:50%;width:8px;border-top:2px solid var(--brand)}
+.nb{min-width:98px;max-width:150px;padding:8px 10px;border-radius:14px;cursor:pointer;background:var(--plate);box-shadow:var(--out-s);border:1px solid var(--rim);font-size:12.5px;line-height:1.25;text-align:center}
+.nb b{display:block;font-size:12.5px;word-break:break-word}
+.nb small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}
+.nb.lm{border-top:3px solid #3f6fa3}.nb.pf{border-top:3px solid #b6527a}
+.nb.mt{opacity:.82;filter:grayscale(.35)}
+.nb.fc2{outline:3px solid var(--brand);outline-offset:1px}
+.tg{margin-top:6px;border:0;background:var(--c2);color:var(--ink);border-radius:999px;font-size:11px;padding:2px 10px;cursor:pointer;box-shadow:var(--out-s)}
+.sres{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sres button{text-align:left;border:0;background:var(--c2);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font:inherit}
+.sres small{display:block;color:var(--muted)}
+.sinfo .lk{border:0;background:none;color:var(--brand);font:inherit;padding:0;cursor:pointer;text-decoration:underline}
+@media print{.sil{overflow:visible}.sres,.tg,.sinfo .bt{display:none!important}}
 body:not(.me) .mo{display:none!important}
 body:not(.srv) .so{display:none!important}
 .fm{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:14px}
@@ -448,6 +524,7 @@ html[data-sp=fast] .sp-shine{animation:spShine 1.6s ease 1.3s infinite}html[data
     <button class="ni" data-t="krama" data-ic="users">Data Krama</button>
     <button class="ni adm so" data-t="keluarga" data-ic="users">Data Keluarga</button>
     <button class="ni adm so" data-t="survei" data-ic="alert">Survei Usia</button>
+    <button class="ni lgo" data-t="silsilah" data-ic="users">Silsilah Keluarga</button>
     <button class="ni" data-t="peturunan" data-ic="cash">Peturunan <span class="nbadge" id="nbBL"></span></button>
     <button class="ni" data-t="tunggakan" data-ic="alert">Tunggakan <span class="nbadge" id="nbTG"></span></button>
     <button class="ni" data-t="punia" data-ic="heart">Dana Punia</button>
@@ -490,7 +567,7 @@ html[data-sp=fast] .sp-shine{animation:spShine 1.6s ease 1.3s infinite}html[data
     </div>
   </div>
   <main id="main"></main>
-  <footer><b>DADYA PANJI SAKTI · DESA BUNGKULAN</b><span>© 2026 Developed by. Jabler Group Management</span></footer>
+  <footer><b>DADYA PANJI SAKTI · DESA BUNGKULAN</b><span>© 2026 Jabler Group Management</span></footer>
 </div>
 </div>
 
@@ -567,19 +644,38 @@ html[data-sp=fast] .sp-shine{animation:spShine 1.6s ease 1.3s infinite}html[data
   <input type="file" id="fileImp" accept="application/json" hidden>
 </form></dialog>
 
-<dialog id="dLogin"><form method="dialog" id="fLogin">
-  <h3>Login</h3>
-  <div id="lgKode">
-    <div class="f"><label>Nama kepala keluarga (krama)</label><input name="kepala" list="dlNama" autocomplete="off" placeholder="Ketik lalu pilih nama"></div>
-    <div class="f"><label>Kode pribadi (8 karakter)</label><input name="kode" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="contoh: K7M2X9QA"></div>
-    <p class="hint" id="lgSaved" style="display:none">Kode untuk nama ini tersimpan di HP ini dan terisi otomatis. <a href="#" id="lgForget">Hapus kode tersimpan</a></p>
-    <p class="hint">Kode dibagikan pribadi oleh bendahara. Anggota keluarga memilih nama <b>kepala keluarganya</b> lalu mengisi kode miliknya sendiri.</p>
+<dialog id="dLogin"><form method="dialog" id="fLogin"><div class="lgcard">
+  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+  <button type="button" class="lgx" data-close aria-label="Tutup">×</button>
+  <div class="lglogo" style="--d:0"><img data-logo alt="Logo Dadya Panji Sakti"></div>
+  <h3 style="--d:1">Om Swastyastu</h3>
+  <p class="sub" style="--d:1">Masuk ke Dadya Panji Sakti · Desa Bungkulan</p>
+  <div id="lgKode" style="--d:2">
+    <div class="f"><label>Nomor Induk Anggota (NIA)</label><div class="fw"><input name="kepala" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="DPS-000012"></div></div>
+    <div class="f"><label>Password</label><div class="fw"><input name="kode" type="password" autocomplete="current-password" placeholder="Kode awal atau password Anda"><button type="button" class="eye" id="lgEye" aria-label="Tampilkan password">👁</button></div></div>
+    <p class="hint" id="lgSaved" style="display:none">Tersimpan di HP ini dan terisi otomatis. <a href="#" id="lgForget" style="color:#ffd58a">Hapus</a></p>
   </div>
-  <div id="lgPw" style="display:none"><div class="f"><label>Password cadangan bendahara</label><input name="pw" type="password" autocomplete="current-password"></div></div>
-  <label class="hint" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" name="ingat" checked style="width:auto"> Ingat saya di HP ini (kode terisi otomatis)</label>
-  <p class="hint" id="loginErr" style="color:var(--warn);min-height:18px"></p>
-  <div class="act"><button type="button" class="b" id="lgSw">Password bendahara</button><button type="button" class="b" data-close>Batal</button><button class="b p" value="ok">Login</button></div>
+  <div id="lgPw" style="display:none;--d:2"><div class="f"><label>Password bendahara / pengurus</label><div class="fw"><input name="pw" type="password" autocomplete="current-password"></div></div></div>
+  <label class="chk" style="--d:3"><input type="checkbox" name="ingat" checked> Ingat saya di HP ini</label>
+  <p id="loginErr" style="--d:3"></p>
+  <button class="lgbtn" value="ok" style="--d:4">Masuk</button>
+  <div class="lglinks" style="--d:5"><button type="button" id="lgSw">Masuk sebagai pengurus dengan password</button><button type="button" id="lgLupa">Lupa password?</button></div>
+  <p class="foot" style="--d:6">NIA tertera pada Kartu Anggota. Kode awal dari bendahara.</p>
+</div></form></dialog>
+
+<dialog id="dPw"><form method="dialog" id="fPw">
+  <h3 id="pwTitle">Ganti password</h3><p class="hint" id="pwInfo" style="margin-top:0"></p>
+  <div class="f" id="pwOldF"><label>Password saat ini</label><input name="lama" type="password" autocomplete="current-password"></div>
+  <div class="f"><label>Password baru (minimal 6 karakter)</label><input name="baru" type="password" autocomplete="new-password" minlength="6" required></div>
+  <div class="f"><label>Ulangi password baru</label><input name="baru2" type="password" autocomplete="new-password" required></div>
+  <label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pwShow" style="width:auto"> Tampilkan password</label>
+  <p class="hint" id="pwErr" style="color:var(--warn);min-height:18px"></p>
+  <div class="act"><button type="button" class="b" data-close id="pwCancel">Nanti</button><button class="b p" value="ok">Simpan password</button></div>
 </form></dialog>
+
+<dialog id="dKartu"><div style="padding:18px"><h3 style="margin-top:0">Kartu Anggota Digital</h3><img id="ktImg" class="kart" alt="Kartu anggota" style="width:100%">
+  <div class="act"><button type="button" class="b" data-close>Tutup</button><button type="button" class="b" id="ktSave">Simpan gambar</button><button type="button" class="b p" id="ktShare">Bagikan</button></div></div></dialog>
+
 
 <dialog id="dHp"><form method="dialog" id="fHp">
   <h3>Perbarui Nomor HP Saya</h3>
@@ -602,6 +698,12 @@ html[data-sp=fast] .sp-shine{animation:spShine 1.6s ease 1.3s infinite}html[data
   <p class="hint" id="aErr" style="color:var(--warn);min-height:18px"></p>
   <div class="act"><button type="button" class="b" data-close>Batal</button><button class="b p" value="ok" id="aOk">Simpan</button></div>
 </form></dialog>
+
+<dialog id="dSil" style="width:min(720px,96vw)"><div style="padding:18px">
+  <h3 id="dsTitle" style="margin-top:0"></h3><div id="dsBody"></div>
+  <div class="act"><button type="button" class="b" data-close>Tutup</button></div>
+</div></dialog>
+<datalist id="dlSilOrang"></datalist>
 
 <dialog id="dFam" style="width:min(720px,96vw)"><div style="padding:18px">
   <h3 id="dfTitle" style="margin-top:0"></h3><div id="dfBody"></div>
@@ -784,6 +886,7 @@ function refreshSyncLabel(){
   document.body.classList.toggle('admin',admin);
   document.body.classList.toggle('bend',isBend());
   document.body.classList.toggle('me',!!ME);
+  document.body.classList.toggle('lg',logged()||admin);
   document.body.classList.toggle('srv',!!cfg.url);
   const lab=isBend()?'Bendahara':role==='pengurus'?'Pengurus':logged()?'Krama':'';
   $('#loginTxt').textContent=logged()||(!cfg.url&&admin)?'Logout':'Login';
@@ -865,6 +968,7 @@ const HEAD={
   survei:['Survei Usia','Sebaran usia krama dan anggota keluarga (hanya pengurus)'],
   saya:['Data Saya','Data diri dan keluarga Anda'],
   keluarga:['Data Keluarga','Data keluarga seluruh krama (hanya pengurus)'],
+  silsilah:['Silsilah Keluarga','Pohon keluarga: leluhur ke atas dan keturunan ke bawah'],
   kalender:['Kalender Bali','Wewaran, hari raya, Purnama/Tilem, dan hari baik (dewasa)'],
   ringkas:['Dashboard','Ringkasan keuangan Dadya Panji Sakti dalam satu tempat'],
   krama:['Data Krama','Status dan peran krama di Dadya'],
@@ -916,7 +1020,7 @@ function render(){
   const m=$('#main');
   if(loading){m.innerHTML='<div class="empty">Memuat data dari spreadsheet…</div>';return}
   m.classList.toggle('finpage',FIN_TABS.includes(tab));
-  ({kalender:rKalender,survei:rSurvei,saya:rSaya,keluarga:rKeluarga,ringkas:rRingkas,krama:rKrama,peturunan:rPeturunan,tunggakan:rTunggakan,punia:rPunia,kedukaan:rKedukaan,donasi:rDonasi,paruman:rParuman,laporan:rLaporan,agenda:rAgenda,aset:rAset,katalog:rKatalog,awig:rAwig,arsip:rArsip,galeri:rGaleri})[tab]();
+  ({silsilah:rSilsilah,kalender:rKalender,survei:rSurvei,saya:rSaya,keluarga:rKeluarga,ringkas:rRingkas,krama:rKrama,peturunan:rPeturunan,tunggakan:rTunggakan,punia:rPunia,kedukaan:rKedukaan,donasi:rDonasi,paruman:rParuman,laporan:rLaporan,agenda:rAgenda,aset:rAset,katalog:rKatalog,awig:rAwig,arsip:rArsip,galeri:rGaleri})[tab]();
   updateChrome();
   m.classList.toggle('noanim',!anim);m.classList.remove('pg');
   if(anim){
@@ -1031,18 +1135,18 @@ function rRingkas(){
 
 /* ================= KRAMA / PETURUNAN / PUNIA / LAPORAN ================= */
 function rKrama(){
-  const list=S.krama.filter(k=>(!kq||norm(k.nama).includes(norm(kq)))&&(!ks||norm(k.status)===ks));
+  const list=S.krama.filter(k=>(!kq||norm(k.nama).includes(norm(kq))||norm(k.nia).includes(norm(kq)))&&(!ks||norm(k.status)===ks));
   const cnt={};S.krama.forEach(k=>{const s=norm(k.status);cnt[s]=(cnt[s]||0)+1});
   const sts=[...new Set(S.krama.map(k=>norm(k.status)))];
   $('#main').innerHTML=hero()+`
   <div class="chips"><span>Total <b>${cu(S.krama.length,'n')}</b></span>${Object.entries(cnt).map(([s,c])=>`<span>${esc(s)} <b>${c}</b></span>`).join('')}<span>Wajib peturunan <b>${S.krama.filter(wajib).length}</b></span></div>
   <div class="tools">
-    <input id="kq" placeholder="Cari nama…" value="${esc(kq)}">
+    <input id="kq" placeholder="Cari nama atau NIA…" value="${esc(kq)}">
     <select id="ks"><option value="">Semua status</option>${sts.map(s=>`<option ${ks===s?'selected':''}>${esc(s)}</option>`).join('')}</select>
     <span class="sp"></span>${hpOpen&&!ME?`<button class="pill sm" onclick="hpAsk()">${svg('phone')} Perbarui Nomor HP Saya</button>`:''}<button class="pill sm p adm" onclick="editKrama()">${svg('plus')} Tambah krama</button>
   </div>
-  <div class="tw"><table><thead><tr><th>No</th><th>Nama</th><th class="adm bo nop">Nomor HP</th><th>Status</th><th>Peran di Dadya</th><th>Wajib peturunan</th><th class="adm"></th></tr></thead><tbody>${
-  list.map(k=>`<tr><td>${S.krama.indexOf(k)+1}</td><td>${esc(k.nama)}</td><td class="adm bo nop">${k.hp?`<a href="https://wa.me/62${esc(String(k.hp).replace(/\D/g,'').replace(/^0/,''))}" target="_blank" rel="noopener" style="color:inherit">${esc(k.hp)}</a>`:''}</td><td><span class="tag ${norm(k.status)==='AKTIF'?'L':'G'}">${esc(k.status)}</span></td><td>${esc(k.peran)}</td><td><span class="tag ${wajib(k)?'BL':'G'}">${wajib(k)?'Ya':'Tidak'}</span></td><td class="adm"><button class="b s" onclick="editKrama('${k.id}')">Ubah</button> <button class="b s" onclick="delKrama('${k.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Tidak ada data</td></tr>'}</tbody></table></div>
+  <div class="tw"><table><thead><tr><th>No</th><th class="adm nop">NIA</th><th>Nama</th><th class="adm bo nop">Nomor HP</th><th>Status</th><th>Peran di Dadya</th><th>Wajib peturunan</th><th class="adm"></th></tr></thead><tbody>${
+  list.map((k,i)=>`<tr><td>${i+1}</td><td class="adm nop">${esc(k.nia||'')}</td><td>${esc(k.nama)}</td><td class="adm bo nop">${k.hp?`<a href="https://wa.me/62${esc(String(k.hp).replace(/\D/g,'').replace(/^0/,''))}" target="_blank" rel="noopener" style="color:inherit">${esc(k.hp)}</a>`:''}</td><td><span class="tag ${norm(k.status)==='AKTIF'?'L':'G'}">${esc(k.status)}</span></td><td>${esc(k.peran)}</td><td><span class="tag ${wajib(k)?'BL':'G'}">${wajib(k)?'Ya':'Tidak'}</span></td><td class="adm"><button class="b s" onclick="editKrama('${k.id}')">Ubah</button> <button class="b s" onclick="delKrama('${k.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Tidak ada data</td></tr>'}</tbody></table></div>
   <p class="hint">Krama wajib peturunan: berstatus <b>AKTIF</b> dan berperan selain Kelian Dadya dan Prakangge.</p>`;
   $('#kq').oninput=e=>{kq=e.target.value;const p=e.target.selectionStart;rKrama();const i=$('#kq');i.focus();i.setSelectionRange(p,p)};
   $('#ks').onchange=e=>{ks=e.target.value;rKrama()};
@@ -1057,7 +1161,7 @@ function rPeturunan(){
     <select id="fs"><option value="">Semua status</option><option value="L" ${fs==='L'?'selected':''}>Lunas</option><option value="BL" ${fs==='BL'?'selected':''}>Belum Lunas</option></select>
   </div>
   <div class="tw"><table><thead><tr><th>No</th><th>Nama</th><th class="n">Peturunan</th><th class="n">Iuran Duka</th><th>Status</th><th>Tgl Bayar</th><th class="n">Total</th><th>Cara</th><th class="adm"></th></tr></thead><tbody>${
-  list.map(b=>`<tr><td>${S.bayar.indexOf(b)+1}</td><td>${esc(b.nama)}${isWajib(b)?'':' <span class="tag G" title="Tidak lagi wajib, tetapi sudah ada pembayaran">tidak wajib</span>'}</td><td class="n">${rp(b.peturunan)}</td><td class="n">${rp(b.duka)}</td><td><span class="tag ${lunas(b)?'L':'BL'}">${stLabel(b)}</span></td><td>${fmtD(b.tanggal)}</td><td class="n">${rp(total(b))}</td><td>${esc(b.cara)}</td><td class="adm"><button class="b s" onclick="editBayar('${b.id}')">Input / Ubah</button>${num(b.peturunan)+num(b.duka)>0?` <button class="b s bo" onclick="kwitansiDlg('bayar','${b.id}')">Kwitansi</button>`:''}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Tidak ada data</td></tr>'}</tbody>
+  list.map((b,i)=>`<tr><td>${i+1}</td><td>${esc(b.nama)}${isWajib(b)?'':' <span class="tag G" title="Tidak lagi wajib, tetapi sudah ada pembayaran">tidak wajib</span>'}</td><td class="n">${rp(b.peturunan)}</td><td class="n">${rp(b.duka)}</td><td><span class="tag ${lunas(b)?'L':'BL'}">${stLabel(b)}</span></td><td>${fmtD(b.tanggal)}</td><td class="n">${rp(total(b))}</td><td>${esc(b.cara)}</td><td class="adm"><button class="b s" onclick="editBayar('${b.id}')">Input / Ubah</button>${num(b.peturunan)+num(b.duka)>0?` <button class="b s bo" onclick="kwitansiDlg('bayar','${b.id}')">Kwitansi</button>`:''}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Tidak ada data</td></tr>'}</tbody>
   <tfoot><tr><td colspan="2">Jumlah</td><td class="n">${rp(T[0])}</td><td class="n">${rp(T[1])}</td><td></td><td></td><td class="n">${rp(T[0]+T[1])}</td><td colspan="2"></td></tr></tfoot></table></div>
   <p class="hint">Daftar ini otomatis berisi krama wajib peturunan dari tab Data Krama.${tw?` ${tw} nama berlabel “tidak wajib” tetap tampil karena sudah ada pembayaran.`:''}</p>`;
   $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;rPeturunan();const i=$('#q');i.focus();i.setSelectionRange(p,p)};
@@ -1109,6 +1213,7 @@ function paintSort(){
       if(st&&st.col===ci){th.classList.add(st.dir==='asc'?'srt-a':'srt-d');th.setAttribute('aria-sort',st.dir==='asc'?'ascending':'descending')}
     });
     if(st)applySort(tb,st);
+    if(ths.length&&/^no\.?$/i.test(ths[0].textContent.trim()))[...tb.tBodies[0].rows].forEach((r,i)=>{const c=r.cells[0];if(r.cells.length>1&&c&&/^\d+$/.test(c.textContent.trim())&&c.textContent!==String(i+1))c.textContent=i+1});
   });
 }
 function toggleSort(th){
@@ -2083,7 +2188,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 window.addEventListener('resize',placeNav);
 
 function clearAuth(){
-  admin=false;pw='';kp='';kc='';role='';myName='';hpLoaded=false;ME=null;FAMS=null;FAMALL=null;
+  admin=false;pw='';kp='';kc='';role='';myName='';hpLoaded=false;ME=null;FAMS=null;FAMALL=null;SIL=null;SILI={};silFocus='';
   try{sessionStorage.removeItem('mp-pw');sessionStorage.removeItem('mp-kk');localStorage.removeItem('mp-kk');localStorage.removeItem('mp-me')}catch(e){}
   if(tab==='saya'||tab==='keluarga'||tab==='survei')tab='ringkas';
 }
@@ -2091,7 +2196,7 @@ $('#btnLogin').onclick=()=>{
   if(logged()||(!cfg.url&&admin)){if(!confirm('Yakin ingin keluar?'))return;clearAuth();
     if(cfg.url){S=normalize(seed());loading=true;pull(true)}refreshSyncLabel();render();return}
   if(!cfg.url){admin=true;role='bendahara';myName='Bendahara';refreshSyncLabel();render();toast('Mode lokal: Anda bendahara');return}
-  closeSide();$('#loginErr').textContent='';$('#fLogin').reset();setLgMode('kode');
+  closeSide();lgErr('');$('#fLogin').reset();setLgMode('kode');$('#lgSaved').style.display='none';$('#fLogin').kode.type='password';
   $('#dlNama').innerHTML=S.krama.filter(k=>norm(k.status)!=='MENINGGAL DUNIA').map(k=>`<option>${esc(k.nama)}`).join('');
   $('#dLogin').showModal();
 };
@@ -2099,18 +2204,22 @@ const KD='mp-kd';
 function kdMap(){try{return JSON.parse(localStorage.getItem(KD)||'{}')}catch(e){return{}}}
 function kdSave(nama,kode){try{const m=kdMap();m[norm(nama)]=kode;localStorage.setItem(KD,JSON.stringify(m))}catch(e){}}
 function kdPrefill(){
-  const f=$('#fLogin'),k=kdMap()[norm(f.kepala.value)];
+  const f=$('#fLogin'),k=kdMap()[norm(niaIn(f.kepala.value))];
   if(k){f.kode.value=k;$('#lgSaved').style.display=''}else{if($('#lgSaved').style.display!=='none')f.kode.value='';$('#lgSaved').style.display='none'}
 }
 $('#fLogin [name=kepala]').addEventListener('input',kdPrefill);
 $('#fLogin [name=kepala]').addEventListener('change',kdPrefill);
 $('#lgForget').onclick=e=>{e.preventDefault();try{localStorage.removeItem(KD)}catch(x){}$('#fLogin').kode.value='';$('#lgSaved').style.display='none';toast('Kode tersimpan dihapus dari HP ini')};
 let lgMode='kode';
-function setLgMode(m){lgMode=m;$('#lgKode').style.display=m==='kode'?'':'none';$('#lgPw').style.display=m==='pw'?'':'none';$('#lgSw').textContent=m==='kode'?'Password bendahara':'Login dengan kode'}
+function setLgMode(m){lgMode=m;$('#lgKode').style.display=m==='kode'?'':'none';$('#lgPw').style.display=m==='pw'?'':'none';$('#lgSw').textContent=m==='kode'?'Masuk sebagai pengurus dengan password':'Masuk dengan NIA'}
+$('#lgEye').onclick=()=>{const i=$('#fLogin').kode;i.type=i.type==='password'?'text':'password'};
+$('#lgLupa').onclick=()=>{$('#loginErr').textContent='Lupa password? Hubungi Petengen (bendahara) agar dibuatkan kode awal baru.'};
+const lgErr=t=>{const e=$('#loginErr');e.textContent=t;e.classList.remove('shake');void e.offsetWidth;if(t&&t!=='Memeriksa…')e.classList.add('shake')};
 $('#lgSw').onclick=()=>{setLgMode(lgMode==='kode'?'pw':'kode');$('#loginErr').textContent=''};
 async function afterLogin(){
   refreshSyncLabel();render();
   if(ME)go('saya',true);
+  if(ME&&ME.wajibGanti)pwDlg(true);
   if(admin)await Promise.all([pull(true),loadFam()]);   // krama biasa tidak perlu memuat ulang data umum
   refreshSyncLabel();render();
 }
@@ -2119,16 +2228,16 @@ $('#fLogin').onsubmit=async ev=>{
   ev.preventDefault();const f=ev.target;
   let np='',nk='',nc='';
   if(lgMode==='pw'){np=f.pw.value;if(!np){$('#loginErr').textContent='Isi password';return}}
-  else{nk=f.kepala.value.trim();nc=f.kode.value.trim().toUpperCase();if(!nk||!nc){$('#loginErr').textContent='Isi nama kepala keluarga dan kode';return}}
+  else{nk=niaIn(f.kepala.value);nc=f.kode.value.trim();if(!nk||!nc){lgErr('Isi NIA dan password');return}}
   $('#loginErr').textContent='Memeriksa…';
   try{
     let j;
     if(np){const r=await fetch(cfg.url+'?action=auth&pw='+encodeURIComponent(np)+'&_='+Date.now(),{cache:'no-store'});j=await r.json();
-      if(!j.ok){$('#loginErr').textContent=j.error||'Password salah';return}
+      if(!j.ok){lgErr(j.error||'Password salah');return}
       pw=np;kp='';kc='';ME=null;FAMS=null;role=j.role;myName=j.nama;admin=isOps(role);
     }else{ // satu panggilan: memeriksa kode sekaligus memuat data keluarga
       const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'me',kepala:nk,kode:nc})});j=await r.json();
-      if(!j.ok){$('#loginErr').textContent=j.error||'Nama atau kode salah';return}
+      if(!j.ok){lgErr((j.error||'NIA atau password salah').replace('Nama atau kode salah','NIA atau password salah'));return}
       pw='';kp=nk;kc=nc;ME=j.me;FAMS=j.keluarga;role=j.me.role;myName=j.me.nama;admin=isOps(role);
     }
     try{if(np)sessionStorage.setItem('mp-pw',np);else if(f.ingat.checked){localStorage.setItem('mp-kk',JSON.stringify({kepala:nk,kode:nc}));kdSave(nk,nc)}else sessionStorage.setItem('mp-kk',JSON.stringify({kepala:nk,kode:nc}))}catch(e){}
@@ -2178,7 +2287,7 @@ async function post(o){
 }
 async function loadMe(){
   if(!kc){ME=null;FAMS=null;return}
-  try{const j=await post({action:'me'});if(j.ok){ME=j.me;FAMS=j.keluarga;saveMeCache()}else if(j.error&&/salah|banyak/i.test(j.error))ME=null}catch(e){}
+  try{const j=await post({action:'me'});if(j.ok){ME=j.me;FAMS=j.keluarga;saveMeCache();if(ME.wajibGanti&&!$('#dPw').open)pwDlg(true)}else if(j.error&&/salah|banyak/i.test(j.error))ME=null}catch(e){}
 }
 async function loadFam(){
   try{const j=await post({action:'keluarga'});if(j.ok)FAMALL=j.daftar}catch(e){}
@@ -2189,17 +2298,18 @@ function rpHP(h){return h?esc(h):'<span class="hint">belum diisi</span>'}
 function memberCard(m,fam,canAll,self,kepalaNama){
   const can=canAll||self;
   return `<div class="fc pn glass">${avHtml(m)}<div style="min-width:0"><b>${esc(m.nama)}</b><small>${HUBL[m.hubungan]||m.hubungan}${m.umur!==null&&m.umur!==undefined?' · '+m.umur+' th':''}</small>
-    ${m.hp!==undefined&&(m.hp||self||canAll)?`<small>HP: ${rpHP(m.hp)}</small>`:''}
+    ${m.hp!==undefined&&(m.hp||self||isBend())?`<small>HP: ${rpHP(m.hp)}</small>`:''}
+    ${m.nia?`<small>NIA: <b>${esc(m.nia)}</b></small>`:''}
     ${m.tgl?'':'<span class="tag" style="background:rgba(220,150,40,.25)">Tanggal lahir belum diisi</span>'}
-    ${m.bisaAkun?`<span class="tag">${m.punyaKode?'Akun aktif':'Belum punya kode'}</span>`:'<span class="tag">Belum 15 tahun · tanpa akun</span>'}
-    <div class="bt">${can?`<button class="pill sm" onclick="angEdit('${m.id}','${esc(kepalaNama||'')}')">Ubah</button>`:''}${canAll&&m.hubungan!=='KEPALA KELUARGA'?`<button class="pill sm" onclick="angDel('${m.id}','${esc(kepalaNama||'')}')">Hapus</button>`:''}${isBend()&&m.bisaAkun?`<button class="pill sm" onclick="kodeBuat('${m.id}','${esc(kepalaNama||fam.kepala)}')">${m.punyaKode?'Buat ulang kode':'Buat kode'}</button>`:''}</div>
+    ${m.bisaAkun?`<span class="tag">${m.punyaKode||m.adaPw?(m.adaPw?'Akun aktif':'Kode awal belum diganti'):'Belum punya kode'}</span>`:'<span class="tag">Belum 15 tahun · tanpa akun</span>'}
+    <div class="bt">${m.nia&&(can||admin)?`<button class="pill sm" onclick="kartuDlg('${m.id}','${esc(kepalaNama||'')}')">Kartu</button>`:''}${can?`<button class="pill sm" onclick="angEdit('${m.id}','${esc(kepalaNama||'')}')">Ubah</button>`:''}${canAll&&m.hubungan!=='KEPALA KELUARGA'?`<button class="pill sm" onclick="angDel('${m.id}','${esc(kepalaNama||'')}')">Hapus</button>`:''}${isBend()&&m.bisaAkun?`<button class="pill sm" onclick="kodeBuat('${m.id}','${esc(kepalaNama||fam.kepala)}')">${m.punyaKode?'Buat ulang kode':'Buat kode'}</button>`:''}</div>
   </div></div>`}
 function rSaya(){
   if(!ME){$('#main').innerHTML=hero()+'<div class="empty">Masuk dengan kode pribadi untuk melihat data Anda.</div>';return}
   const mm=FAMS.anggota.find(a=>a.id===ME.key)||FAMS.anggota[0];
   const kel=ME.bolehKelola;
-  $('#main').innerHTML=hero(`<button class="pill" onclick="$('#btnLogin').click()">${svg('logout')} Logout</button>`)+`
-  <div class="me-top pn glass fc" style="align-items:center">${avHtml(mm)}<div><b style="font-size:20px">${esc(mm.nama)}</b><small>${HUBL[mm.hubungan]||mm.hubungan}${ME.peran?' · '+esc(ME.peran):''}</small><small>Keluarga ${esc(FAMS.kepala)}</small></div></div>
+  $('#main').innerHTML=hero(`<button class="pill" onclick="pwDlg(false)">${svg('lock')} Ganti password</button><button class="pill" onclick="$('#btnLogin').click()">${svg('logout')} Logout</button>`)+`
+  <div class="me-top pn glass fc" style="align-items:center">${avHtml(mm)}<div><b style="font-size:20px">${esc(mm.nama)}</b><small>${HUBL[mm.hubungan]||mm.hubungan}${ME.peran?' · '+esc(ME.peran):''}</small><small>Keluarga ${esc(FAMS.kepala)}</small>${ME.nia?`<small>NIA: <b>${esc(ME.nia)}</b></small>`:''}</div></div>
   ${mm.tgl?'':'<div class="warn">Tanggal lahir Anda belum diisi. Tekan <b>Ubah</b> pada kartu Anda untuk melengkapinya.</div>'}
   <div class="tools"><h3 style="margin:0">Keluarga saya</h3><span class="sp"></span>${kel?`<button class="pill sm p" onclick="angEdit('')">${svg('plus')} Tambah anggota</button>`:''}</div>
   <div class="fm">${FAMS.anggota.map(m=>memberCard(m,FAMS,kel,m.id===ME.key,'')).join('')}</div>
@@ -2213,7 +2323,7 @@ function findMember(id,kepala){
 window.angEdit=(id,kepala)=>{
   const f=$('#fAng');f.reset();$('#aErr').textContent='';$('#aOk').disabled=false;$('#aPrev').style.display='none';
   const m=id?findMember(id,kepala):null,kep=m&&m.hubungan==='KEPALA KELUARGA';
-  const kelola=isBend()&&kepala?true:(ME&&ME.bolehKelola);
+  const kelola=admin&&kepala?true:(ME&&ME.bolehKelola);
   angCtx={id:id||'',kepala:kepala||'',foto:undefined};
   $('#aTitle').textContent=m?'Ubah Data':'Tambah Anggota Keluarga';
   if(m){f.nama.value=m.nama;f.hubungan.value=HUBL[m.hubungan]?m.hubungan:'LAINNYA';f.tgl.value=m.tgl||'';f.hp.value=m.hp||'';
@@ -2229,7 +2339,7 @@ window.angDel=async(id,kepala)=>{
   if(!j.ok){toast(j.error||'Gagal');return}toast('Anggota dihapus');await refreshFam(kepala)
 };
 async function refreshFam(kepala){
-  if(kepala||isBend()&&tab==='keluarga'){await loadFam();if(kepala)famOpen(kepala)}
+  if(kepala||admin&&tab==='keluarga'){await loadFam();if(kepala)famOpen(kepala)}
   if(ME){await loadMe();refreshSyncLabel()}
   render();
 }
@@ -2274,15 +2384,206 @@ function rKeluarga(){
   <div class="tools"><input id="fq" placeholder="Cari kepala keluarga atau anggota…" value="${esc(famQ)}"></div>
   <div class="pn glass" style="margin-top:14px;padding:6px 18px">${
   l.map(f=>{const n=f.anggota.filter(a=>a.bisaAkun);return `<div class="li" style="flex-wrap:wrap"><div class="tx" style="flex:1;min-width:170px"><b>${esc(f.kepala)}</b><small>${esc(f.peran||'')}${f.peran?' · ':''}${f.anggota.length} anggota · akun aktif ${n.filter(a=>a.punyaKode).length}/${n.length}</small></div><button class="pill sm" onclick="famOpen('${esc(f.kepala)}')">Lihat</button></div>`}).join('')||'<div class="empty">Tidak ada data</div>'}</div>
-  <p class="hint">Pengurus hanya dapat melihat. Nomor HP dan pembuatan kode hanya untuk bendahara.</p>`;
+  <p class="hint">Pengurus dapat menambah, mengubah, dan menghapus data keluarga. Nomor HP dan pembuatan kode hanya untuk bendahara.</p>`;
   $('#fq').oninput=e=>{famQ=e.target.value;const p=e.target.selectionStart;rKeluarga();const i=$('#fq');i.focus();i.setSelectionRange(p,p)};
 }
 window.famOpen=async kepala=>{
   const f=FAMALL&&FAMALL.find(x=>x.kepala===kepala);if(!f)return;
   $('#dfTitle').textContent='Keluarga '+f.kepala;
-  const draw=()=>{$('#dfBody').innerHTML=`<div class="fm" style="margin-top:0">${f.anggota.map(m=>memberCard(m,f,isBend(),false,f.kepala)).join('')}</div>${isBend()?`<div class="tools"><button class="pill sm p" onclick="angEdit('','${esc(f.kepala)}')">${svg('plus')} Tambah anggota</button></div>`:''}`};
+  const draw=()=>{$('#dfBody').innerHTML=`<div class="fm" style="margin-top:0">${f.anggota.map(m=>memberCard(m,f,admin,false,f.kepala)).join('')}</div>${admin?`<div class="tools"><button class="pill sm p" onclick="angEdit('','${esc(f.kepala)}')">${svg('plus')} Tambah anggota</button></div>`:''}`};
   draw();if(!$('#dFam').open)$('#dFam').showModal();
   for(const m of f.anggota){if(m.adaFoto&&!m.foto&&m.id!=='K-'){try{const j=await post({action:'foto',id:m.id});if(j.ok){m.foto=j.foto;draw()}}catch(e){}}}
+};
+/* ================= NIA, PASSWORD, KARTU ANGGOTA ================= */
+const niaIn=v=>{const m=/^(?:DPS-?)?(\d{6})$/i.exec(String(v||'').replace(/[\s_]/g,''));return m?'DPS-'+m[1]:String(v||'').trim()};
+let pwForced=false;
+window.pwDlg=forced=>{
+  pwForced=!!forced;const f=$('#fPw');f.reset();$('#pwErr').textContent='';
+  $('#pwOldF').style.display=forced?'none':'';$('#pwCancel').style.display=forced?'none':'';
+  $('#pwTitle').textContent=forced?'Buat password baru':'Ganti password';
+  $('#pwInfo').textContent=forced?'Demi keamanan, kode awal dari bendahara perlu diganti dengan password buatan Anda sendiri. Setelah ini, login memakai NIA dan password baru. Jangan dibagikan kepada siapa pun.':'Gunakan password yang mudah Anda ingat tetapi sulit ditebak orang lain.';
+  ['baru','baru2','lama'].forEach(n=>f[n].type='password');$('#pwShow').checked=false;
+  if(!$('#dPw').open)$('#dPw').showModal();
+};
+$('#dPw').addEventListener('cancel',e=>{if(pwForced)e.preventDefault()});
+$('#pwShow').onchange=e=>['baru','baru2','lama'].forEach(n=>$('#fPw')[n].type=e.target.checked?'text':'password');
+$('#fPw').onsubmit=async ev=>{
+  if(ev.submitter?.value!=='ok')return;ev.preventDefault();const f=ev.target,er=t=>{$('#pwErr').textContent=t};
+  if(f.baru.value.trim().length<6){er('Password minimal 6 karakter');return}
+  if(f.baru.value!==f.baru2.value){er('Password baru dan pengulangannya tidak sama');return}
+  er('Menyimpan…');
+  try{
+    const j=await post({action:'ganti_pw',lama:pwForced?kc:f.lama.value,baru:f.baru.value});
+    if(!j.ok){er(j.error||'Gagal menyimpan');return}
+    kc=f.baru.value.trim();
+    try{if(localStorage.getItem('mp-kk'))localStorage.setItem('mp-kk',JSON.stringify({kepala:kp,kode:kc}));if(sessionStorage.getItem('mp-kk'))sessionStorage.setItem('mp-kk',JSON.stringify({kepala:kp,kode:kc}));if(kdMap()[norm(kp)])kdSave(kp,kc)}catch(e){}
+    if(ME)ME.wajibGanti=false;saveMeCache();pwForced=false;$('#dPw').close();toast('Password berhasil diganti');render();
+  }catch(e){er('Gagal terhubung. Coba lagi.')}
+};
+let KT=null;
+async function kartuImage(m,kepala){
+  const W=1000,H=620,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#862815');g.addColorStop(.6,'#561609');g.addColorStop(1,'#3a0d05');
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  rr(0,0,W,H,44);x.fillStyle=g;x.fill();
+  x.save();rr(0,0,W,H,44);x.clip();x.globalAlpha=.16;x.fillStyle='#c8872a';x.beginPath();x.arc(W-60,40,230,0,7);x.fill();x.fillStyle='#b53a1e';x.beginPath();x.arc(40,H,200,0,7);x.fill();x.restore();
+  rr(18,18,W-36,H-36,32);x.strokeStyle='rgba(255,214,150,.55)';x.lineWidth=3;x.stroke();
+  try{await new Promise(ok=>{const im=new Image();im.onload=()=>{x.save();x.beginPath();x.arc(120,130,70,0,7);x.closePath();x.clip();x.fillStyle='#fff2d8';x.fillRect(50,60,140,140);x.drawImage(im,50,60,140,140);x.restore();x.beginPath();x.arc(120,130,72,0,7);x.strokeStyle='#ffd58a';x.lineWidth=4;x.stroke();ok()};im.onerror=ok;im.src=LOGO})}catch(e){}
+  x.fillStyle='#ffe2ae';x.font='700 40px system-ui,sans-serif';x.fillText('KARTU ANGGOTA',215,112);
+  x.fillStyle='#f0cf9c';x.font='500 26px system-ui,sans-serif';x.fillText('Dadya Panji Sakti · Desa Bungkulan',215,152);
+  x.fillStyle='rgba(255,226,174,.75)';x.font='600 22px system-ui,sans-serif';x.fillText('NOMOR INDUK ANGGOTA',70,290);
+  x.fillStyle='#fff6e4';x.font='800 78px ui-monospace,Consolas,monospace';x.fillText(m.nia||'—',66,372);
+  x.fillStyle='#ffe2ae';x.font='700 44px system-ui,sans-serif';
+  let nm=m.nama;while(x.measureText(nm).width>W-140&&nm.length>8)nm=nm.slice(0,-2);x.fillText(nm===m.nama?nm:nm+'…',70,462);
+  x.fillStyle='#f0cf9c';x.font='500 28px system-ui,sans-serif';x.fillText((HUBL[m.hubungan]||m.hubungan||'')+' · Keluarga '+kepala,70,508);
+  x.fillStyle='rgba(255,226,174,.6)';x.font='500 20px system-ui,sans-serif';x.fillText('NIA berlaku seterusnya dan tidak berubah. Rahasiakan password Anda.',70,568);
+  return new Promise(ok=>c.toBlob(b=>ok({blob:b,url:URL.createObjectURL(b)}),'image/png'));
+}
+window.kartuDlg=async(id,kepala)=>{
+  const m=findMember(id,kepala||'');if(!m||!m.nia){toast('NIA belum tersedia. Muat ulang data.');return}
+  const kep=kepala||(FAMS&&FAMS.kepala)||'';
+  const r=await kartuImage(m,kep);if(KT&&KT.url)URL.revokeObjectURL(KT.url);KT={...r,file:'Kartu '+m.nia+'.png',teks:'Kartu Anggota Dadya Panji Sakti — '+m.nama+' ('+m.nia+')'};
+  $('#ktImg').src=KT.url;
+  $('#ktSave').onclick=()=>{const a=document.createElement('a');a.href=KT.url;a.download=KT.file;document.body.appendChild(a);a.click();a.remove()};
+  $('#ktShare').onclick=async()=>{const f=new File([KT.blob],KT.file,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:KT.teks})}catch(e){}}else toast('Perangkat ini belum mendukung berbagi gambar. Gunakan Simpan gambar.',4000)};
+  if(!$('#dKartu').open)$('#dKartu').showModal();
+};
+/* ================= SILSILAH KELUARGA ================= */
+let SIL=null,SILI={},SILK={},silFocus='',silUp=2,silQ='',silCol={},silBusy=false,silOps=false;
+async function silLoad(force){
+  if(SIL&&!force)return;if(silBusy)return;silBusy=true;
+  try{const j=await post({action:'silsilah'});if(j.ok){SIL=j.nodes;silOps=!!j.ops;silIndex()}else toast(j.error||'Gagal memuat silsilah')}
+  catch(e){toast('Tidak dapat memuat silsilah. Periksa koneksi.')}
+  silBusy=false;
+}
+function silIndex(){
+  SILI={};SILK={};SIL.forEach(n=>SILI[n.id]=n);
+  SIL.forEach(n=>{[n.a,n.i].forEach(p=>{if(p&&SILI[p]){(SILK[p]=SILK[p]||[]).push(n.id)}})});
+  $('#dlSilOrang').innerHTML=SIL.map(n=>`<option value="${esc(silLabel(n))}"></option>`).join('');
+}
+function silLabel(n){return n.n+(n.k?' · KK '+n.k:'')+(n.y?' · '+n.y:'')+' ['+n.id+']'}
+function silIdOf(v){const m=/\[([A-Za-z0-9]+)\]\s*$/.exec(v||'');return m&&SILI[m[1]]?m[1]:''}
+function silHint(n){const a=SILI[n.a]||SILI[n.i];return [n.k?'KK '+n.k:'',a?'anak '+a.n:'',n.y||''].filter(Boolean).join(' · ')}
+function silSp(n){return (n.p||[]).map(x=>SILI[x]).filter(Boolean)}
+function silSpLbl(n,s,i){return (s.g==='L'?'Suami':'Istri')+(silSp(n).length>1?' ke-'+(i+1):'')}
+function silKids(n){
+  const ids=[...(SILK[n.id]||[])];silSp(n).forEach(sp=>ids.push(...(SILK[sp.id]||[])));
+  const cmp=(a,b)=>(a.u&&b.u?a.u-b.u:0)||(a.y||'9999').localeCompare(b.y||'9999')||(a.u||99)-(b.u||99)||a.n.localeCompare(b.n);
+  return [...new Set(ids)].map(x=>SILI[x]).filter(Boolean).sort(cmp);
+}
+function silBox(n,cls,lbl){
+  const t=n.s!=='HIDUP'?('† '+(n.y?n.y+'–':'')+(n.w?String(n.w).slice(0,4):'')):(n.y||'');
+  return `<div class="nb ${n.g==='P'?'pf':n.g==='L'?'lm':''} ${n.s!=='HIDUP'?'mt':''} ${cls||''}" onclick="silGo('${n.id}')"><b>${esc(n.n)}</b>${t?`<small>${esc(t)}</small>`:''}${n.o?`<small>asal ${esc(n.o)}</small>`:''}${lbl?`<small><i>${esc(lbl)}</i></small>`:''}${n.u?`<small>Anak ke-${n.u}</small>`:''}</div>`;
+}
+function silUpNode(id,lvl,max,seen){
+  const n=SILI[id];let par='';
+  if(lvl<max&&!seen[id]){seen[id]=1;const ps=[n.i,n.a].filter(x=>x&&SILI[x]);if(ps.length)par='<ul>'+ps.map(x=>silUpNode(x,lvl+1,max,seen)).join('')+'</ul>'}
+  return `<li><div class="flip">${silBox(n)}</div>${par}</li>`;
+}
+function silKidsHtml(n,depth,seen){ // anak dikelompokkan per istri/pasangan bila lebih dari satu
+  const sps=silSp(n),kids=silKids(n).filter(k=>!seen[k.id]);
+  if(sps.length<2)return kids.map(k=>silDownNode(k,depth,seen)).join('');
+  let left=kids.slice(),out='';
+  sps.forEach((s,i)=>{seen[s.id]=1;const ks=left.filter(k=>k.a===s.id||k.i===s.id);left=left.filter(k=>!ks.includes(k));
+    out+=`<li><div class="cp">${silBox(s,'',silSpLbl(n,s,i))}</div>${ks.length?'<ul>'+ks.map(k=>silDownNode(k,depth,seen)).join('')+'</ul>':''}</li>`});
+  return out+left.map(k=>silDownNode(k,depth,seen)).join('');
+}
+function silDownNode(n,depth,seen){
+  seen[n.id]=1;const sps=silSp(n);if(sps.length<2)sps.forEach(s=>seen[s.id]=1);
+  const total=silKids(n).filter(k=>!seen[k.id]).length,col=silCol[n.id]===undefined?depth>=3:silCol[n.id];
+  const multi=sps.length>=2,nk=silKids(n).length;
+  const head=multi&&!nk?`<div class="cp">${silBox(n)}${sps.map((s,i)=>silBox(s,'',silSpLbl(n,s,i))).join('')}</div>`:`<div class="cp">${silBox(n)}${!multi&&sps[0]?silBox(sps[0]):''}</div>`;
+  const tog=(nk||multi&&nk)?`<button class="tg" onclick="silTog('${n.id}')">${col?'▸ tampilkan':'▾'} ${nk} anak</button>`:'';
+  const inner=(nk||multi&&nk)&&!col?silKidsHtml(n,depth+1,seen):'';
+  return `<li>${head}${tog}${inner?'<ul>'+inner+'</ul>':''}</li>`;
+}
+window.silTog=id=>{const n=SILI[id];const col=silCol[id]===undefined?false:silCol[id];silCol[id]=!col;silDraw()};
+window.silGo=id=>{if(!SILI[id])return;silFocus=id;silQ='';silCol={};if(tab!=='silsilah')go('silsilah');else rSilsilah();window.scrollTo({top:0,behavior:'smooth'})};
+function silDraw(){
+  const n=SILI[silFocus],box=$('#stree');if(!n||!box)return;
+  const sps=silSp(n),max=silUp>=7?8:silUp,nk=silKids(n).length;
+  const upParents=[n.i,n.a].filter(x=>x&&SILI[x]);
+  const seen={};seen[n.id]=1;
+  const cen=sps.length<2||!nk?sps.map((s,i)=>silBox(s,'',sps.length>1?silSpLbl(n,s,i):'')).join(''):'';
+  const upHtml=`<ul class="up"><li><div class="flip"><div class="cp">${silBox(n,'fc2')}${cen}</div></div>${upParents.length&&max>0?'<ul>'+upParents.map(x=>silUpNode(x,1,max,seen)).join('')+'</ul>':''}</li></ul>`;
+  const seen2={};seen2[n.id]=1;if(sps.length<2||!nk)sps.forEach(s=>seen2[s.id]=1);
+  const kh=nk?silKidsHtml(n,1,seen2):'';
+  const downHtml=kh?`<ul><li class="rl"><ul>${kh}</ul></li></ul>`:'';
+  box.innerHTML=`<div class="in">${upHtml}${downHtml}</div>${nk?'':'<p class="hint">Belum ada keturunan tercatat.</p>'}`;
+  box.scrollLeft=Math.max(0,(box.scrollWidth-box.clientWidth)/2);
+}
+function silInfo(){
+  const n=SILI[silFocus];if(!n)return '';
+  const L=id=>{const x=SILI[id];return x?`<button class="lk" onclick="silGo('${x.id}')">${esc(x.n)}</button>`:'<span style="color:var(--muted)">belum tercatat</span>'};
+  const sps=silSp(n),kids=silKids(n);
+  const spTxt=sps.length?sps.map((s,i)=>`${L(s.id)}${sps.length>1?' <small style="display:inline">('+silSpLbl(n,s,i).toLowerCase()+')</small>':''}`).join(', '):'<span style="color:var(--muted)">belum tercatat</span>';
+  const kidBtn=sps.length>1?sps.map((s,i)=>`<button class="pill sm" onclick="silAddKid('${n.id}','${s.id}')">+ Anak (${silSpLbl(n,s,i).toLowerCase()})</button>`).join(''):`<button class="pill sm" onclick="silAddKid('${n.id}')">+ Anak</button>`;
+  const ops=silOps?`<div class="bt"><button class="pill sm" onclick="silEdit('${n.id}')">Ubah</button>${kidBtn}<button class="pill sm" onclick="silAddSp('${n.id}')">+ Pasangan${sps.length?' ke-'+(sps.length+1):''}</button><button class="pill sm" onclick="silAddPar('${n.id}','L')">+ Ayah</button><button class="pill sm" onclick="silAddPar('${n.id}','P')">+ Ibu</button>${n.h==='KEPALA KELUARGA'?'':`<button class="pill sm" onclick="silDel('${n.id}')">Hapus</button>`}</div>`:'';
+  return `<div class="pn glass sinfo" style="margin-top:14px"><b style="font-size:18px">${esc(n.n)}</b> <span class="tag">${n.g==='L'?'Laki-laki':n.g==='P'?'Perempuan':'Jenis kelamin belum diisi'}</span> <span class="tag">${n.s==='HIDUP'?'Hidup':n.s==='WAFAT'?'Wafat':'Leluhur'}</span>${n.u?` <span class="tag">Anak ke-${n.u}</span>`:''}
+  <small style="display:block;color:var(--muted)">${n.k?'Keluarga (KK): '+esc(n.k)+' · ':''}${n.y?'Lahir '+esc(n.y):''}${n.s!=='HIDUP'&&n.w?' · Wafat '+esc(String(n.w).slice(0,4)):''}${n.o?' · Asal '+esc(n.o):''}</small>
+  <div style="margin-top:6px;line-height:1.7">Ajik (ayah): ${L(n.a)} · Biyang (ibu): ${L(n.i)} · Pasangan: ${spTxt} · Anak: <b>${kids.length}</b></div>${ops}</div>`;
+}
+function silResults(q){
+  const box=$('#sres');if(!box)return;q=norm(q);
+  if(q.length<2){box.innerHTML='';return}
+  const r=SIL.filter(n=>norm(n.n).includes(q)).slice(0,10);
+  box.innerHTML=r.length?r.map(n=>`<button onclick="silGo('${n.id}')"><b>${esc(n.n)}</b><small>${esc(silHint(n))||'—'}${n.s!=='HIDUP'?' · †':''}</small></button>`).join(''):'<div class="hint">Nama tidak ditemukan.</div>';
+}
+function rSilsilah(){
+  if(!cfg.url){$('#main').innerHTML=hero()+'<div class="empty">Silsilah memerlukan koneksi ke server Dadya.</div>';return}
+  if(!logged()){$('#main').innerHTML=hero()+'<div class="empty">Silakan <b>Login</b> dengan kode pribadi untuk melihat silsilah keluarga.</div>';return}
+  if(!SIL){$('#main').innerHTML=hero()+'<div class="empty">Memuat silsilah…</div>';silLoad().then(()=>{if(tab==='silsilah')rSilsilah()});return}
+  if(!SILI[silFocus])silFocus=ME&&SILI[ME.key]?ME.key:'';
+  const ex=silOps?`<button class="pill" onclick="silCheck()">Periksa data</button><button class="pill p" onclick="silEdit('')">${svg('plus')} Tambah orang</button>`:'';
+  const opt=[1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${silUp===v?'selected':''}>${v===7?'Semua':v+' tingkat'}</option>`).join('');
+  $('#main').innerHTML=hero(ex)+`
+  <div class="pn glass" style="padding:14px 18px"><div class="tools" style="margin:0"><input id="sq" placeholder="Ketik nama untuk mencari silsilah…" autocomplete="off" value="${esc(silQ)}"><label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)">Leluhur ke atas<select id="su">${opt}</select></label>${ME&&SILI[ME.key]?`<button class="pill sm" onclick="silGo('${ME.key}')">Silsilah saya</button>`:''}</div><div class="sres" id="sres"></div></div>
+  ${silFocus?silInfo()+'<div class="sil pn glass" id="stree"></div>':'<div class="empty">Cari nama krama di atas untuk menampilkan silsilahnya.</div>'}
+  <p class="hint">Ketuk kotak nama untuk memusatkan silsilah pada orang tersebut. Tingkat leluhur dapat diatur. Data yang diubah hanya oleh pengurus.</p>`;
+  $('#sq').oninput=e=>{silQ=e.target.value;silResults(silQ)};
+  $('#su').onchange=e=>{silUp=+e.target.value;silDraw()};
+  if(silQ)silResults(silQ);if(silFocus)silDraw();
+}
+/* --- pengurus: ubah/tambah --- */
+const SILF=[['nama','Nama lengkap','text',{req:1,full:1}],['jk','Jenis kelamin','select',{opts:['Laki-laki','Perempuan','Belum diisi']}],['status','Status','select',{opts:['HIDUP','WAFAT','LELUHUR']}],['tgl','Tanggal lahir','date'],['wafat','Tanggal wafat','date'],['kepala','Keluarga (nama kepala keluarga, kosongkan bila bukan krama Dadya)','text',{list:'dlNama',full:1}],['hubungan','Hubungan dalam keluarga','select',{opts:['TERUNA','PESAREN','KRAMA ISTRI','LAINNYA']}],['asal','Asal (bila dari luar Dadya, mis. desa/dadya asal)','text',{full:1}],['urut','Anak ke- (urutan lahir, kosongkan bila tidak tahu)','number'],['ayah','Ajik / Ayah (ketik nama lalu pilih)','text',{list:'dlSilOrang',full:1}],['ibu','Biyang / Ibu (ketik nama lalu pilih)','text',{list:'dlSilOrang',full:1}],['pas','Pasangan / istri ke-1','text',{list:'dlSilOrang',full:1}],['pas2','Pasangan / istri ke-2 (bila ada)','text',{list:'dlSilOrang',full:1}],['pas3','Pasangan / istri ke-3 (bila ada)','text',{list:'dlSilOrang',full:1}]];
+const JKT={L:'Laki-laki',P:'Perempuan'},JKR={'Laki-laki':'L','Perempuan':'P'};
+function silPayload(n,over){return {id:n.id,nama:n.n,jk:n.g,status:n.s,tgl:n.t||'',wafat:n.w||'',asal:n.o||'',kepala:n.k||'',hubungan:n.h==='KEPALA KELUARGA'?'':n.h,ayah:n.a||'',ibu:n.i||'',pas:n.p||[],urut:n.u||0,...over}}
+async function silSend(o){
+  try{const j=await post({action:'sil_save',orang:o});if(!j.ok){toast(j.error||'Gagal menyimpan');return null}
+    await silLoad(true);if(FAMALL)loadFam();return j.id}catch(e){toast('Gagal menyimpan. Periksa koneksi.');return null}
+}
+function silForm(title,n,pre,after){
+  const o=n?{nama:n.n,jk:JKT[n.g]||'Belum diisi',status:n.s,tgl:n.t||'',wafat:n.w||'',kepala:n.k||'',hubungan:(n.h&&n.h!=='KEPALA KELUARGA'&&HUBL[n.h])?n.h:'LAINNYA',asal:n.o||'',ayah:SILI[n.a]?silLabel(SILI[n.a]):'',ibu:SILI[n.i]?silLabel(SILI[n.i]):'',pas:SILI[(n.p||[])[0]]?silLabel(SILI[n.p[0]]):'',pas2:SILI[(n.p||[])[1]]?silLabel(SILI[n.p[1]]):'',pas3:SILI[(n.p||[])[2]]?silLabel(SILI[n.p[2]]):'',urut:n.u||''}:{jk:'Belum diisi',status:'HIDUP',hubungan:'TERUNA',...pre};
+  openCustom(title,SILF,o,async v=>{
+    const p={nama:v.nama,jk:JKR[v.jk]||'',status:v.status,tgl:v.tgl,wafat:v.wafat,asal:v.asal,kepala:v.kepala,hubungan:v.hubungan,ayah:silIdOf(v.ayah),ibu:silIdOf(v.ibu),pas:[silIdOf(v.pas),silIdOf(v.pas2),silIdOf(v.pas3)].filter(Boolean),urut:v.urut||0};
+    if(n)p.id=n.id;
+    const id=await silSend(p);if(!id)return;
+    if(after)await after(id);
+    toast('Tersimpan');silFocus=n?n.id:id;rSilsilah();
+  },n&&n.h==='KEPALA KELUARGA'?'Nama dan keluarga kepala keluarga tidak dapat diubah di sini.':'Tautan ayah/ibu/pasangan hanya dapat diubah pengurus. Pilih nama dari daftar yang muncul saat mengetik.');
+}
+window.silEdit=id=>{if(!silOps)return;silForm(id?'Ubah Data Silsilah':'Tambah Orang',id?SILI[id]:null,{status:'LELUHUR',jk:'Belum diisi'})};
+window.silAddKid=(id,spId)=>{const n=SILI[id],sp=(spId&&SILI[spId])||silSp(n)[0],ay=n.g==='P'?sp:n,ib=n.g==='P'?n:sp,ks=silKids(n).length;
+  silForm('Tambah Anak dari '+n.n,null,{kepala:n.k||'',hubungan:'TERUNA',urut:ks+1,ayah:ay?silLabel(ay):'',ibu:ib?silLabel(ib):''})};
+window.silAddSp=id=>{const n=SILI[id];
+  silForm('Tambah Pasangan '+n.n+(silSp(n).length?' (ke-'+(silSp(n).length+1)+')':''),null,{jk:n.g==='L'?'Perempuan':n.g==='P'?'Laki-laki':'Belum diisi',pas:silLabel(n),hubungan:'KRAMA ISTRI',kepala:n.h==='KEPALA KELUARGA'?n.k:''})};
+window.silAddPar=(id,g)=>{const n=SILI[id];
+  silForm('Tambah '+(g==='L'?'Ayah':'Ibu')+' dari '+n.n,null,{jk:JKT[g],status:'LELUHUR'},async newId=>{await silSend(silPayload(n,g==='L'?{ayah:newId}:{ibu:newId}))})};
+window.silDel=async id=>{const n=SILI[id];if(!n||!confirm('Hapus '+n.n+' dari silsilah dan data keluarga? Tautan ke orang ini akan dikosongkan.'))return;
+  const j=await post({action:'sil_del',id});if(!j.ok){toast(j.error||'Gagal');return}
+  toast('Dihapus');silFocus='';await silLoad(true);if(FAMALL)loadFam();rSilsilah()};
+window.silMerge=async(keep,drop)=>{const a=SILI[keep],b=SILI[drop];if(!confirm('Gabungkan data ganda: pertahankan '+a.n+' ('+silHint(a)+'), hapus '+b.n+' ('+silHint(b)+')? Semua tautan dipindahkan.'))return;
+  const j=await post({action:'sil_merge',keep,drop});if(!j.ok){toast(j.error||'Gagal');return}
+  toast('Digabung');await silLoad(true);if(FAMALL)loadFam();silCheck();if(tab==='silsilah')rSilsilah()};
+window.silCheck=()=>{
+  const g={};SIL.forEach(n=>{(g[norm(n.n)]=g[norm(n.n)]||[]).push(n)});
+  const dup=Object.values(g).filter(x=>x.length>1).slice(0,25);
+  const tanpa=SIL.filter(n=>n.s!=='LELUHUR'&&!n.o&&!n.a&&!n.i);
+  $('#dsTitle').textContent='Periksa Data Silsilah';
+  $('#dsBody').innerHTML=`<p class="hint" style="margin-top:0">Orang: <b>${SIL.length}</b> · Tanpa tautan ayah/ibu: <b>${tanpa.length}</b> · Kemungkinan data ganda: <b>${dup.length}</b> kelompok</p>
+  <h4>Kemungkinan data ganda</h4>${dup.length?dup.map(x=>`<div class="li" style="flex-wrap:wrap"><div class="tx" style="flex:1;min-width:200px"><b>${esc(x[0].n)}</b>${x.map(n=>`<small>${esc(silHint(n))||'—'} <button class="lk" style="border:0;background:none;color:var(--brand);text-decoration:underline;cursor:pointer" onclick="$('#dSil').close();silGo('${n.id}')">lihat</button> ${x.length===2?`<button class="pill sm" onclick="silMerge('${n.id}','${x.find(m=>m!==n).id}')">Pertahankan ini</button>`:''}</small>`).join('')}</div></div>`).join(''):'<div class="hint">Tidak ada.</div>'}
+  <h4>Belum ada tautan ayah/ibu (${tanpa.length})</h4>${tanpa.slice(0,60).map(n=>`<div class="li"><div class="tx"><b>${esc(n.n)}</b><small>${esc(silHint(n))}</small></div><button class="pill sm" onclick="$('#dSil').close();silGo('${n.id}')">Buka</button></div>`).join('')||'<div class="hint">Semua sudah tertaut.</div>'}${tanpa.length>60?'<p class="hint">Menampilkan 60 pertama.</p>':''}`;
+  if(!$('#dSil').open)$('#dSil').showModal();
 };
 /* --- Survei usia (pengurus) --- */
 function svRows(){
@@ -2309,10 +2610,10 @@ window.svExport=()=>{
 };
 /* --- kode --- */
 function waLink(h,msg){const n=String(h||'').replace(/\D/g,'').replace(/^0/,'62');return n?`https://wa.me/${n}?text=${encodeURIComponent(msg)}`:''}
-function kodeMsg(r){return `Om Swastyastu ${r.nama},\nini kode pribadi Anda untuk aplikasi Dadya Panji Sakti: ${r.kode}\nBuka ${location.origin+location.pathname}, tekan Login, pilih nama kepala keluarga (${r.kepala}) lalu isi kode ini. Mohon dirahasiakan.\nSuksma.`}
+function kodeMsg(r){return `Om Swastyastu ${r.nama},\nNomor Induk Anggota (NIA) Anda: ${r.nia||'-'}\nKode awal: ${r.kode}\nBuka ${location.origin+location.pathname}, tekan Login, isi NIA dan kode awal. Anda akan diminta membuat password baru. Mohon dirahasiakan.\nSuksma.`}
 function kodeShow(list){
-  $('#kdBody').innerHTML=list.map(r=>{const w=waLink(r.hp,kodeMsg(r));return `<div class="li" style="flex-wrap:wrap;gap:10px"><div class="tx" style="flex:1;min-width:150px"><b>${esc(r.nama)}</b><small>Keluarga ${esc(r.kepala)}</small></div><div class="kd">${esc(r.kode)}</div>${w?`<a class="pill sm" target="_blank" rel="noopener" href="${w}">WhatsApp</a>`:'<span class="hint">HP kosong</span>'}</div>`}).join('');
-  $('#kdCopy').onclick=()=>{const t=list.map(r=>r.nama+' ('+r.kepala+'): '+r.kode).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Disalin')).catch(()=>prompt('Salin:',t))};
+  $('#kdBody').innerHTML=list.map(r=>{const w=waLink(r.hp,kodeMsg(r));return `<div class="li" style="flex-wrap:wrap;gap:10px"><div class="tx" style="flex:1;min-width:150px"><b>${esc(r.nama)}</b><small>NIA ${esc(r.nia||'-')} · Keluarga ${esc(r.kepala)}</small></div><div class="kd">${esc(r.kode)}</div>${w?`<a class="pill sm" target="_blank" rel="noopener" href="${w}">WhatsApp</a>`:'<span class="hint">HP kosong</span>'}</div>`}).join('');
+  $('#kdCopy').onclick=()=>{const t=list.map(r=>r.nama+' ('+r.kepala+') NIA '+(r.nia||'-')+': '+r.kode).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Disalin')).catch(()=>prompt('Salin:',t))};
   if(!$('#dKode').open)$('#dKode').showModal();
 }
 window.kodeBuat=async(id,kepala)=>{
