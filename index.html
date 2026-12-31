@@ -673,7 +673,7 @@ html[data-sp=fast] .sp-shine{animation:spShine 1.6s ease 1.3s infinite}html[data
   <div class="act"><button type="button" class="b" data-close id="pwCancel">Nanti</button><button class="b p" value="ok">Simpan password</button></div>
 </form></dialog>
 
-<dialog id="dKartu"><div style="padding:18px"><h3 style="margin-top:0">Kartu Anggota Digital</h3><img id="ktImg" class="kart" alt="Kartu anggota" style="width:100%">
+<dialog id="dKartu"><div style="padding:18px"><h3 style="margin-top:0" id="ktTitle">Kartu Anggota Digital</h3><img id="ktImg" class="kart" alt="Kartu anggota" style="width:100%">
   <div class="act"><button type="button" class="b" data-close>Tutup</button><button type="button" class="b" id="ktSave">Simpan gambar</button><button type="button" class="b p" id="ktShare">Bagikan</button></div></div></dialog>
 
 
@@ -2446,6 +2446,7 @@ window.kartuDlg=async(id,kepala)=>{
   $('#ktImg').src=KT.url;
   $('#ktSave').onclick=()=>{const a=document.createElement('a');a.href=KT.url;a.download=KT.file;document.body.appendChild(a);a.click();a.remove()};
   $('#ktShare').onclick=async()=>{const f=new File([KT.blob],KT.file,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:KT.teks})}catch(e){}}else toast('Perangkat ini belum mendukung berbagi gambar. Gunakan Simpan gambar.',4000)};
+  $('#ktTitle').textContent='Kartu Anggota Digital';
   if(!$('#dKartu').open)$('#dKartu').showModal();
 };
 /* ================= SILSILAH KELUARGA ================= */
@@ -2537,13 +2538,47 @@ function rSilsilah(){
   const ex=silOps?`<button class="pill" onclick="silCheck()">Periksa data</button><button class="pill p" onclick="silEdit('')">${svg('plus')} Tambah orang</button>`:'';
   const opt=[1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${silUp===v?'selected':''}>${v===7?'Semua':v+' tingkat'}</option>`).join('');
   $('#main').innerHTML=hero(ex)+`
-  <div class="pn glass" style="padding:14px 18px"><div class="tools" style="margin:0"><input id="sq" placeholder="Ketik nama untuk mencari silsilah…" autocomplete="off" value="${esc(silQ)}"><label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)">Leluhur ke atas<select id="su">${opt}</select></label>${ME&&SILI[ME.key]?`<button class="pill sm" onclick="silGo('${ME.key}')">Silsilah saya</button>`:''}</div><div class="sres" id="sres"></div></div>
+  <div class="pn glass" style="padding:14px 18px"><div class="tools" style="margin:0"><input id="sq" placeholder="Ketik nama untuk mencari silsilah…" autocomplete="off" value="${esc(silQ)}"><label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)">Leluhur ke atas<select id="su">${opt}</select></label>${ME&&SILI[ME.key]?`<button class="pill sm" onclick="silGo('${ME.key}')">Silsilah saya</button>`:''}${silFocus?`<button class="pill sm p" onclick="silGambar()">${svg('file')} Buat gambar (WhatsApp)</button>`:''}</div><div class="sres" id="sres"></div></div>
   ${silFocus?silInfo()+'<div class="sil pn glass" id="stree"></div>':'<div class="empty">Cari nama krama di atas untuk menampilkan silsilahnya.</div>'}
   <p class="hint">Ketuk kotak nama untuk memusatkan silsilah pada orang tersebut. Tingkat leluhur dapat diatur. Data yang diubah hanya oleh pengurus.</p>`;
   $('#sq').oninput=e=>{silQ=e.target.value;silResults(silQ)};
   $('#su').onchange=e=>{silUp=+e.target.value;silDraw()};
   if(silQ)silResults(silQ);if(silFocus)silDraw();
 }
+
+/* --- silsilah sebagai gambar (untuk dibagikan ke WhatsApp) --- */
+const SIL_CSS_SEL=/\.(sil|nb|cp|tg|hint)\b/;
+async function silRender(){
+  const n=SILI[silFocus],src=$('#stree .in');if(!n||!src)return null;
+  let css='';for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs){if(r.type===1&&SIL_CSS_SEL.test(r.selectorText||'')&&!/^body|@media/.test(r.selectorText))css+=r.cssText+'\n'}}
+  const vars='--plate:#fff8ea;--ink:#2a160d;--muted:#7a6552;--brand:#8c2f1b;--brand2:#b9774a;--c2:#f0e2c8;--rim:#e6d3b0;--out-s:0 2px 6px rgba(0,0,0,.18)';
+  const host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:max-content';
+  const w=document.createElement('div');w.className='sil';
+  w.setAttribute('style',vars+';overflow:visible;margin:0;background:#fbf3e4;color:#2a160d;padding:26px 30px 20px;display:inline-block;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif');
+  const sp=silSp(n);
+  w.innerHTML=`<div style="text-align:center;margin-bottom:6px"><div style="font-size:22px;font-weight:800;color:#8c2f1b">Silsilah ${esc(n.n)}</div><div style="font-size:12px;color:#7a6552">Dadya Panji Sakti · Desa Bungkulan</div></div>`;
+  const cl=src.cloneNode(true);cl.querySelectorAll('.tg').forEach(b=>{b.removeAttribute('onclick')});cl.querySelectorAll('[onclick]').forEach(e=>e.removeAttribute('onclick'));w.appendChild(cl);
+  w.insertAdjacentHTML('beforeend',`<div style="text-align:center;font-size:11px;color:#7a6552;margin-top:12px">Dibuat dari aplikasi Dadya Panji Sakti · ${esc(fmtD(today()))}</div>`);
+  host.innerHTML=`<style>${css}</style>`;host.appendChild(w);document.body.appendChild(host);
+  const W=Math.ceil(w.scrollWidth),H=Math.ceil(w.scrollHeight);
+  const xml=new XMLSerializer().serializeToString(w);host.remove();
+  const svgTxt=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css.replace(/</g,'&lt;')}</style>${xml}</div></foreignObject></svg>`;
+  const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgTxt)});
+  const sc=Math.min(2,Math.sqrt(16e6/(W*H)),4096/Math.max(W,H));const c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);
+  const x=c.getContext('2d');x.fillStyle='#fbf3e4';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok({blob:b,url:URL.createObjectURL(b)}):no(new Error('blob')),'image/png'));
+}
+window.silGambar=async()=>{
+  const n=SILI[silFocus];if(!n)return;toast('Membuat gambar silsilah…',2500);
+  try{
+    const r=await silRender();if(!r)return;if(KT&&KT.url)URL.revokeObjectURL(KT.url);
+    KT={...r,file:'Silsilah '+n.n.replace(/[^A-Za-z0-9 ._-]/g,'')+'.png',teks:'Silsilah '+n.n+' — Dadya Panji Sakti'};
+    $('#ktTitle').textContent='Gambar Silsilah';$('#ktImg').src=KT.url;
+    $('#ktSave').onclick=()=>{const a=document.createElement('a');a.href=KT.url;a.download=KT.file;document.body.appendChild(a);a.click();a.remove()};
+    $('#ktShare').onclick=async()=>{const f=new File([KT.blob],KT.file,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:KT.teks})}catch(e){}}else toast('Perangkat ini belum mendukung berbagi gambar. Gunakan Simpan gambar, lalu kirim lewat WhatsApp.',4500)};
+    if(!$('#dKartu').open)$('#dKartu').showModal();
+  }catch(e){toast('Gagal membuat gambar. Coba kurangi tingkat leluhur atau lipat cabang.',4500)}
+};
 /* --- pengurus: ubah/tambah --- */
 const SILF=[['nama','Nama lengkap','text',{req:1,full:1}],['jk','Jenis kelamin','select',{opts:['Laki-laki','Perempuan','Belum diisi']}],['status','Status','select',{opts:['HIDUP','WAFAT','LELUHUR']}],['tgl','Tanggal lahir','date'],['wafat','Tanggal wafat','date'],['kepala','Keluarga (nama kepala keluarga, kosongkan bila bukan krama Dadya)','text',{list:'dlNama',full:1}],['hubungan','Hubungan dalam keluarga','select',{opts:['TERUNA','PESAREN','KRAMA ISTRI','LAINNYA']}],['asal','Asal (bila dari luar Dadya, mis. desa/dadya asal)','text',{full:1}],['urut','Anak ke- (urutan lahir, kosongkan bila tidak tahu)','number'],['ayah','Ajik / Ayah (ketik nama lalu pilih)','text',{list:'dlSilOrang',full:1}],['ibu','Biyang / Ibu (ketik nama lalu pilih)','text',{list:'dlSilOrang',full:1}],['pas','Pasangan / istri ke-1','text',{list:'dlSilOrang',full:1}],['pas2','Pasangan / istri ke-2 (bila ada)','text',{list:'dlSilOrang',full:1}],['pas3','Pasangan / istri ke-3 (bila ada)','text',{list:'dlSilOrang',full:1}]];
 const JKT={L:'Laki-laki',P:'Perempuan'},JKR={'Laki-laki':'L','Perempuan':'P'};
