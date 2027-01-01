@@ -267,6 +267,16 @@ footer span{color:var(--muted);font-size:12.5px}
 body:not(.admin) .adm{display:none!important}
 body:not(.bend) .bo{display:none!important}
 /* ===== silsilah ===== */
+.lv{margin-bottom:18px}.lvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.lvc{position:relative;padding:14px 16px 13px;border-radius:20px;cursor:pointer;background:var(--plate);box-shadow:var(--out-s);border:1px solid var(--rim);border-left:6px solid var(--lc,var(--brand));animation:lvin .5s both}
+.lvc.k1{--lc:#5b5b66}.lvc.k2{--lc:#c8872a}.lvc.k3{--lc:#2e7d4f}.lvc.k4{--lc:#b3541e}
+.lvk{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#fff;background:var(--lc);border-radius:99px;padding:2px 9px}
+.lvc b{display:block;margin:7px 0 2px;font-size:15.5px;line-height:1.25}.lvc small{display:block;color:var(--muted);line-height:1.45}
+.lvbar{height:8px;border-radius:9px;background:var(--c2);margin:9px 0 4px;overflow:hidden}.lvbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--lc),#e3a547)}
+.lvcd,.lvc .dncount{font-weight:700;font-variant-numeric:tabular-nums;color:var(--lc)}
+.lvc .lvb{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}.lvc .lvb a,.lvc .lvb button{border:0;border-radius:99px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;background:var(--lc);color:#fff;text-decoration:none}
+.lvc .lvb .g2{background:var(--c2);color:var(--ink)}
+@keyframes lvin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* ===== login baru ===== */
 #dLogin{width:min(430px,94vw);background:transparent;box-shadow:none;overflow:visible}
 #dLogin::backdrop{background:radial-gradient(circle at 25% 15%,rgba(200,135,42,.38),transparent 55%),radial-gradient(circle at 80% 85%,rgba(140,47,27,.5),transparent 50%),rgba(24,8,4,.82);backdrop-filter:blur(7px)}
@@ -1092,7 +1102,7 @@ function rRingkas(){
   const arr=t=>`<button class="arr" onclick="go('${t}')" aria-label="Buka">${svg('arrow')}</button>`;
   const acts=`<button class="pill p adm" onclick="editLap()">${svg('plus')} Catat Transaksi</button>`;
   const pg=progChart();
-  $('#main').innerHTML=hero(acts)+instBanner()+sapaWidget()+`
+  $('#main').innerHTML=hero(acts)+instBanner()+sapaWidget()+liveWidget()+`
   <div class="stats">
     <div class="sc hl"><h4>Saldo Kas</h4>${arr('laporan')}<div class="v">${cu(saldo)}</div><div class="s">Per ${fmtD(today())} · ${S.ledger.length} transaksi manual</div></div>
     <div class="sc"><h4>Peturunan</h4>${arr('peturunan')}<div class="v">${cu(sum('peturunan'))}</div><div class="s">${paid('peturunan')} dari ${ps.w} krama wajib sudah membayar</div></div>
@@ -1110,7 +1120,6 @@ function rRingkas(){
     <div class="pn"><div class="pnh"><h3>Belum Lunas</h3><button class="mini" onclick="fs='BL';go('peturunan')">Lihat semua</button></div>
       <div class="scroll">${bl.length?bl.slice(0,12).map(b=>`<div class="li ${admin?'click':''}" ${admin?`onclick="editBayar('${b.id}')"`:''}><div class="ic" style="background:${colr(b.nama)}">${inis(b.nama)}</div><div class="tx"><b>${esc(b.nama)}</b><small>Kurang ${rp(TG()-total(b))}</small></div></div>`).join(''):'<div class="empty">Tidak ada</div>'}</div></div>
   </div>
-  ${dnWidget()}
   ${kalWidget()}
   <div class="row3">
     <div class="pn"><div class="pnh"><div><h3>Transaksi Terakhir</h3><div class="sub">Dari Laporan Keuangan</div></div><button class="mini" onclick="go('laporan')">Lihat semua</button></div>
@@ -1285,6 +1294,29 @@ window.dnBayar=(kid,pid)=>{
     if(p)Object.assign(p,v);else S.donasibayar.push({id:uid(),kode:ev.kode,...v});changed();toast('Tersimpan')});
 };
 window.dnDel=id=>{if(isBend()&&confirm('Hapus catatan donasi ini?')){S.donasibayar=S.donasibayar.filter(p=>p.id!==id);changed()}};
+
+/* ---- Sedang Berlangsung (dashboard): kedukaan, donasi, paruman, agenda aktif; hilang otomatis setelah selesai ---- */
+const dkAktif=e=>{if(e.status==='Selesai')return false;const d=new Date(e.tanggal+'T00:00:00');if(!isNaN(d)&&(Date.now()-d)/864e5>60)return false;const s=dkStat(e);return !(s.n&&s.L>=s.n)};
+window.dkSelesai=id=>{if(!isBend())return;const e=S.kedukaan.find(x=>x.id===id);if(!e)return;e.status=e.status==='Selesai'?'':'Selesai';changed()};
+window.lvCopy=(ev,t)=>{ev.stopPropagation();try{navigator.clipboard.writeText(t);toast('Nomor rekening disalin')}catch(e){toast(t,6000)}};
+setInterval(()=>{if(document.hidden)return;document.querySelectorAll('.lvcd').forEach(e=>{const ms=+e.dataset.end-Date.now();e.textContent=ms<=0?'Sedang berlangsung':fmtCd(ms)})},1000);
+function liveWidget(){
+  const cards=[],now=new Date(),t0=new Date(today()+'T00:00:00');
+  S.paruman.filter(p=>{const ph=pmPhase(p);return ph==='Berlangsung'||(ph==='Terjadwal'&&pmStart(p)-now<14*864e5)}).sort((a,b)=>pmStart(a)-pmStart(b)).forEach(p=>{
+    const live=pmPhase(p)==='Berlangsung',ln=safeLink(p.link);
+    cards.push(`<div class="lvc k3" onclick="pmSel='${p.kode}';go('paruman')"><span class="lvk">Paruman Online${live?' · Live':''}</span><b>${esc(p.topik)}</b><small>${fmtD(p.tanggal)}${p.jam?' · pukul '+esc(p.jam)+' WITA':''}</small><small>⏳ <span class="lvcd" data-end="${pmStart(p).getTime()}">${live?'Sedang berlangsung':fmtCd(pmStart(p)-now)}</span></small>${ln?`<div class="lvb"><a href="${esc(ln)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Gabung Google Meet</a></div>`:''}</div>`)});
+  S.kedukaan.filter(dkAktif).sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal))).forEach(e=>{
+    const s=dkStat(e),pct=s.n?s.L/s.n*100:0;
+    cards.push(`<div class="lvc k1" onclick="dkSel='${e.kode}';go('kedukaan')"><span class="lvk">Kedukaan</span><b>Lelayu: ${esc(e.almarhum)}</b><small>${e.krama?'Keluarga '+esc(e.krama)+' · ':''}${fmtD(e.tanggal)} · Iuran ${rp(e.iuran)} per krama</small><div class="lvbar"><i style="width:${pct}%"></i></div><small><b style="display:inline;margin:0;font-size:inherit">${rp(s.got)}</b> dari ${rp(s.target)} · ${s.L}/${s.n} krama sudah membayar</small>${e.rekening?`<div class="lvb"><button class="g2" onclick="lvCopy(event,'${esc(String(e.rekening).replace(/'/g,''))}')">Salin rekening</button></div><small>${esc(e.rekening)}</small>`:''}</div>`)});
+  S.donasi.filter(dnOpen).sort((a,b)=>dnEnd(a)-dnEnd(b)).forEach(d=>{
+    const got=dnGot(d),pct=num(d.target)?Math.min(100,got/num(d.target)*100):0;
+    cards.push(`<div class="lvc k2" onclick="dnSel='${d.kode}';go('donasi')"><span class="lvk">Donasi · ${esc(d.kategori||'Sukarela')}</span><b>${esc(d.judul)}</b><small>⏳ ${cdSpan(d)}</small>${num(d.target)?`<div class="lvbar"><i style="width:${pct}%"></i></div><small>${rp(got)} dari target ${rp(d.target)}</small>`:`<small>Terkumpul ${rp(got)}</small>`}${rekTxt(d)?`<div class="lvb"><button class="g2" onclick="lvCopy(event,'${esc(String(d.norek).replace(/'/g,''))}')">Salin no. rekening</button></div><small>${esc(rekTxt(d))}</small>`:''}</div>`)});
+  S.agenda.filter(a=>a.tanggal>=today()&&!['Selesai','Batal'].includes(a.status)&&(new Date(a.tanggal+'T00:00:00')-t0)/864e5<=14).sort((a,b)=>(a.tanggal+a.waktu).localeCompare(b.tanggal+b.waktu)).forEach(a=>{
+    const dn=Math.round((new Date(a.tanggal+'T00:00:00')-t0)/864e5),lb=dn===0?'Hari ini':dn===1?'Besok':'H-'+dn;
+    cards.push(`<div class="lvc k4" onclick="go('agenda')"><span class="lvk">Agenda · ${lb}</span><b>${esc(a.kegiatan)}</b><small>${fmtD(a.tanggal)}${a.waktu?' · '+esc(a.waktu):''}${a.tempat?' · '+esc(a.tempat):''}</small></div>`)});
+  if(!cards.length)return '';
+  return `<div class="pn lv"><div class="pnh"><div><h3>Sedang Berlangsung</h3><div class="sub">Kedukaan, donasi, paruman, dan agenda yang aktif. Otomatis hilang setelah selesai.</div></div></div><div class="lvg">${cards.join('')}</div></div>`;
+}
 function dnWidget(){
   const op=S.donasi.filter(dnOpen).sort((a,b)=>dnEnd(a)-dnEnd(b));if(!op.length)return '';
   return `<div class="pn" style="margin-bottom:16px"><div class="pnh"><div><h3>Donasi Sukarela yang Sedang Dibuka</h3><div class="sub">Bantuan insidentil acara suka &amp; duka</div></div><button class="mini" onclick="go('donasi')">Lihat semua</button></div>
@@ -1709,7 +1741,7 @@ function rKedukaan(){
       <div class="dkbig"><b>${cu(s.got)}</b><small>terkumpul dari ${rp(s.target)}</small></div></div>
       <div class="dkbar"><i style="width:${pct}%"></i></div>
       <small style="color:var(--muted)">${s.L} dari ${s.n} krama sudah membayar · belum: ${s.n-s.L} krama (${rp(Math.max(0,s.target-s.got))})</small>
-      <div class="adm" style="margin-top:12px"><button class="b s" onclick="editDuka('${ev.id}')">Ubah kejadian</button> <button class="b s" onclick="waResend('duka','${ev.id}')">Kirim ke WA</button> <button class="b s" onclick="delDuka('${ev.id}')">Hapus kejadian</button></div></div>
+      <div class="adm" style="margin-top:12px"><button class="b s" onclick="editDuka('${ev.id}')">Ubah kejadian</button> <button class="b s bo" onclick="dkSelesai('${ev.id}')">${ev.status==='Selesai'?'Buka kembali di dashboard':'Tandai selesai'}</button> <button class="b s" onclick="waResend('duka','${ev.id}')">Kirim ke WA</button> <button class="b s" onclick="delDuka('${ev.id}')">Hapus kejadian</button></div></div>
     <div class="tools" style="margin-top:16px"><input id="dkq" placeholder="Cari nama krama…" value="${esc(dkq)}"><select id="dkf"><option value="">Semua</option><option value="BL" ${dkf==='BL'?'selected':''}>Belum bayar</option><option value="L" ${dkf==='L'?'selected':''}>Sudah bayar</option></select></div>
     <div class="tw"><table><thead><tr><th>No</th><th>Nama krama</th><th>Peran</th><th>Status</th><th class="n">Dibayar</th><th>Tanggal</th><th class="adm"></th></tr></thead><tbody>${
       ps.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.nama)}</td><td>${esc(p.k?p.k.peran:'')}</td><td><span class="tag ${p.pay?'L':'BL'}">${p.pay?'Sudah':'Belum'}</span></td><td class="n">${p.pay?rp(p.pay.jumlah):'–'}</td><td>${p.pay?fmtD(p.pay.tanggal):''}</td><td class="adm">${p.pay?`<button class="b s bo" onclick="kwitansiDlg('duka','${esc(p.nama).replace(/'/g,'&#39;')}','${ev.kode}')">Kwitansi</button> <button class="b s" onclick="dkBayar('${ev.kode}','${esc(p.nama).replace(/'/g,'&#39;')}',true)">Batalkan</button>`:`<button class="b s p" onclick="dkBayar('${ev.kode}','${esc(p.nama).replace(/'/g,'&#39;')}')">Catat bayar</button>`}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Tidak ada data</td></tr>'}</tbody>

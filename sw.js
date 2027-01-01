@@ -1,5 +1,5 @@
 // Service worker Dadya Panji Sakti — naikkan VERSI setiap index.html diganti
-const VERSI = 'panji-v28';
+const VERSI = 'panji-v29';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSI).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
